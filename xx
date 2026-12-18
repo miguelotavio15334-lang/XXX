@@ -1156,12 +1156,14 @@ local murder=addPage("murder","🔪","MURDER")
 local sheriff=addPage("sheriff","🔫","SHERIFF")
 local settings=addPage("settings","⚙","SETTINGS")
 local farmPage=addPage("farm","","AUTO FARM")
+-- Aba PROTEGER removida conforme solicitado.
 
 v2.crossPage=addPage("crosshair","🎯","CROSSHAIR")
 v2.buttonsPage=addPage("buttons","🎮","BOTÕES")
 v2.performancePage=addPage("performance","📊","FPS / VISUAL")
 local avatarFXPage=addPage("avatarfx","","EFEITOS DO AVATAR")
 local purplePage=addPage("purplefx","","TEMA / INTERFACE")
+
 
 uiSection(main," INFINITY X • V23")
 uiSection(purplePage,"DARK BLACK — PERSONALIZACAO")
@@ -1243,37 +1245,25 @@ uiToggle(farmPage,"🧠 Ativar Farm Inteligente",true,function(on)
     notify(on and "Farm Inteligente ativado" or "Farm Inteligente desativado")
 end)
 
--- META GLOBAL DOS FARMS: a cada 40 coletas confirmadas, reinicia o personagem.
--- O contador soma coletas dos modos de moeda e dos modos RISCO (ar/andando/AFK).
-local farmReset={count=0,limit=40,pending=false}
-listen(player.CharacterAdded,function()
-    task.delay(1,function()
-        farmReset.pending=false
-    end)
+-- AUTO FARM INTELIGENTE V2: teleporte unico para alvos distantes e espera suspensa.
+local smartFarmV2={enabled=true,teleported=setmetatable({},{__mode="k"})}
+uiToggle(farmPage,"🚀 Auto Farm Inteligente V2",true,function(on)
+    smartFarmV2.enabled=on
+    smartFarmV2.teleported=setmetatable({},{__mode="k"})
+    notify(on and "Auto Farm Inteligente V2 ativado" or "Auto Farm Inteligente V2 desativado")
 end)
-local function registerFarmCollection()
-    if farmReset.pending then return end
-    farmReset.count+=1
-    if farmReset.count>=farmReset.limit then
-        local character=player.Character
-        local hum=character and character:FindFirstChildOfClass("Humanoid")
-        if not hum or hum.Health<=0 then
-            farmReset.count=farmReset.limit-1
-            return
-        end
-        farmReset.count=0
-        farmReset.pending=true
-        notify("40/40 coletas! Reiniciando seu personagem...")
-        pcall(function() hum.Health=0 end)
-    end
-end
+uiNote(farmPage,"V2: se o coletavel estiver a 150+ studs, faz um unico TP ate ele. Sem alvos, os farms RISCO mantem o personagem suspenso.",52)
+
+-- Compatibilidade com chamadas antigas: sem reset global por tempo ou por quantidade.
+local function registerFarmCollection() end
 
 -- AUTO FARM DE MOEDAS: baseado em MapID / CoinContainer / CoinVisual / Collected.
 -- Sem coletar a distancia. A movimentacao e local; o servidor decide se a moeda foi recebida.
 local coinFarm={
     enabled=false, speed=25, walkFastSpeed=50, mode="normal", tpTimeout=.65, tpMinWait=2, tpMaxWait=5, radius=350,
     goalEnabled=false, goal=100, collected=0, elapsed=0, startedAt=nil,
-    token=0, tween=nil, status="Desligado", blocked=setmetatable({},{__mode="k"})
+    token=0, tween=nil, status="Desligado", blocked=setmetatable({},{__mode="k"}),
+    noCoinSince=nil, noCoinMap=nil, noCoinHumanoid=nil, noCoinResetPending=false
 }
 local function farmElapsed()
     return coinFarm.elapsed+(coinFarm.startedAt and math.max(0,os.clock()-coinFarm.startedAt) or 0)
@@ -1364,6 +1354,11 @@ local function nearestCoin(root)
 end
 local function stopCoinFarm()
     coinFarm.enabled=false
+    -- Cancela a contagem imediatamente quando o Auto Farm e desligado.
+    coinFarm.noCoinSince=nil
+    coinFarm.noCoinMap=nil
+    coinFarm.noCoinHumanoid=nil
+    coinFarm.noCoinResetPending=false
     coinFarm.token+=1
     if coinFarm.startedAt then
         coinFarm.elapsed+=math.max(0,os.clock()-coinFarm.startedAt)
@@ -1382,8 +1377,27 @@ local function farmCoinLoop(token)
             farmStatus("Aguardando personagem vivo / próxima rodada...")
             task.wait(.5)
         else
+            local activeMap=farmMap()
+            if activeMap and (coinFarm.noCoinMap~=activeMap or coinFarm.noCoinHumanoid~=hum) then
+                coinFarm.noCoinMap=activeMap
+                coinFarm.noCoinHumanoid=hum
+                coinFarm.noCoinSince=os.clock()
+                coinFarm.noCoinResetPending=false
+            end
+            if activeMap and coinFarm.noCoinSince and not coinFarm.noCoinResetPending
+                and os.clock()-coinFarm.noCoinSince>=20 then
+                coinFarm.noCoinResetPending=true
+                farmStatus("20 segundos sem coletar moeda nesta rodada. Reiniciando...")
+                notify("20 segundos sem coletar moedas! Reiniciando personagem...")
+                pcall(function() hum.Health=0 end)
+                task.wait(.5)
+            end
             local coin,mapExists=nearestCoin(root)
             if not mapExists then
+                coinFarm.noCoinSince=nil
+                coinFarm.noCoinMap=nil
+                coinFarm.noCoinHumanoid=nil
+                coinFarm.noCoinResetPending=false
                 farmStatus("Aguardando mapa com CoinContainer...")
                 task.wait(.55)
             elseif not coin then
@@ -1396,7 +1410,12 @@ local function farmCoinLoop(token)
                 local visual=coin:FindFirstChild("CoinVisual",true)
                 local dist=(root.Position-coin.Position).Magnitude
                 local completed=true
-                if fast then
+                if smartFarmV2.enabled and not fast and dist>=150 and not smartFarmV2.teleported[coin] then
+                    smartFarmV2.teleported[coin]=true
+                    root.CFrame=CFrame.new(coin.Position+Vector3.new(0,3,0))*root.CFrame.Rotation
+                    root.AssemblyLinearVelocity=Vector3.zero
+                    farmStatus("V2: teleporte unico para moeda distante")
+                elseif fast then
                     -- Intervalo aleatorio configuravel entre 2 e 5 segundos antes de cada TP.
                     local delaySeconds=coinFarm.tpMinWait
                     if coinFarm.tpMaxWait>coinFarm.tpMinWait then
@@ -1431,6 +1450,8 @@ local function farmCoinLoop(token)
                 elseif completed and (not coin.Parent or coin:GetAttribute("Collected")==true
                     or (visual and (not visual.Parent or visual:GetAttribute("Collected")==true))) then
                     coinFarm.collected+=1
+                    coinFarm.noCoinSince=os.clock()
+                    coinFarm.noCoinResetPending=false
                     registerFarmCollection()
                     v2.clearFailure(coin)
                     if coinFarm.goalEnabled and coinFarm.goal>0 and coinFarm.collected>=coinFarm.goal then
@@ -1456,6 +1477,8 @@ local function farmCoinLoop(token)
                     elseif not coin.Parent or coin:GetAttribute("Collected")==true
                         or (visual and (not visual.Parent or visual:GetAttribute("Collected")==true)) then
                         coinFarm.collected+=1
+                        coinFarm.noCoinSince=os.clock()
+                        coinFarm.noCoinResetPending=false
                         registerFarmCollection()
                         v2.clearFailure(coin)
                         if coinFarm.goalEnabled and coinFarm.goal>0 and coinFarm.collected>=coinFarm.goal then
@@ -1481,6 +1504,11 @@ end
 local setCoinFarmToggle
 local function startCoinFarm()
     if coinFarm.enabled then return end
+    -- A contagem de 20s so nasce nesta ativacao do Auto Farm.
+    coinFarm.noCoinSince=nil
+    coinFarm.noCoinMap=nil
+    coinFarm.noCoinHumanoid=nil
+    coinFarm.noCoinResetPending=false
     coinFarm.enabled=true
     coinFarm.token+=1
     coinFarm.startedAt=os.clock()
@@ -1500,7 +1528,7 @@ local function startCoinFarm()
 end
 uiSection(farmPage,"🪙 AUTO FARM MOEDA")
 uiNote(farmPage,"RESET AUTOMÁTICO: todos os modos de farm somam as coletas confirmadas. Ao chegar em 40/40, seu personagem reinicia e o contador começa novamente.",58)
-uiNote(farmPage,"Detecta CoinContainer na rodada (mesmo sem MapID) e procura CoinVisual ou Coin_Server. O servidor precisa confirmar a coleta.")
+uiNote(farmPage,"Se o Auto Farm de moedas ficar 20 segundos sem confirmar nenhuma coleta durante a rodada, reinicia o personagem automaticamente. Cada moeda confirmada reinicia a contagem. Detecta CoinContainer na rodada; o servidor precisa confirmar a coleta.")
 local setRiskFarmToggle, setGroundFarmToggle  -- Sempre um modo de movimento por vez.
 -- Dois botoes, um unico loop: os modos nao podem rodar simultaneamente.
 do
@@ -1535,14 +1563,14 @@ do
         changeMode(on,"tp")
     end)
     tpSetter=tp
-    local _,walkFast=uiToggle(farmPage,"🚶 Auto Farm Andar Rápido (50–75)",false,function(on)
+    local _,walkFast=uiToggle(farmPage,"⚡ RISCO (TESTE) — Farm rápido (50–75)",false,function(on)
         changeMode(on,"walkfast")
     end)
     walkFastSetter=walkFast
     uiSlider(farmPage,"Velocidade do Andar Rápido (studs/s)",50,75,50,1,function(value)
         coinFarm.walkFastSpeed=math.clamp(value,50,75)
     end)
-    uiNote(farmPage,"Andar Rápido: percorre o caminho até moedas visíveis, sem teleporte. A velocidade fica limitada ao intervalo de 50 a 75.",58)
+    uiNote(farmPage,"RISCO (TESTE): modo de coleta rápida caminhando até moedas visíveis, sem teleporte. Velocidade limitada a 50–75 studs/s.",58)
     setCoinFarmToggle=function(on,callCallback)
         if on then
             normalSetter(true,callCallback)
@@ -2324,13 +2352,16 @@ local function riskCandyLoop(id)
             riskCandy.nearby=#targets
             local target=targets[1]
             if not exists or not target then
-                -- Se ainda nao ha alvos, nao sobe nem movimenta o personagem.
+                -- V2: segura o personagem no ar enquanto aguarda o proximo coletavel.
                 riskCandy.collectingActive=false
                 riskCandy.noCollectionSince=nil
-                if riskCandy.flyPosition and riskCandy.flyRoot==root then
+                if smartFarmV2.enabled then
+                    local idleHold=ensureRiskHover(hum,root)
+                    if idleHold then idleHold.Position=root.Position end
+                elseif riskCandy.flyPosition and riskCandy.flyRoot==root then
                     riskCandy.flyPosition.Position=root.Position
                 end
-                riskCandy.status="RISCO pronto (ON), mas aguardando doces aparecerem na rodada..."
+                riskCandy.status="RISCO V2: suspenso, aguardando coletaveis..."
                 task.wait(.5)
             else
                 -- Inicia contador apenas quando existe um doce alvo para coletar.
@@ -2352,7 +2383,18 @@ local function riskCandyLoop(id)
                 local beforeVisual=sweet:FindFirstChild("CoinVisual",true)
                 local beforeParent=sweet.Parent
                 local reached
-                if riskCandy.mode=="ground" then
+                if smartFarmV2.enabled and target.d>=150 and not smartFarmV2.teleported[sweet] then
+                    smartFarmV2.teleported[sweet]=true
+                    local pos=candyPosition(sweet)
+                    if pos then
+                        root.CFrame=CFrame.new(pos+Vector3.new(0,3,0))*root.CFrame.Rotation
+                        root.AssemblyLinearVelocity=Vector3.zero
+                        reached=true
+                        riskCandy.status="V2: teleporte unico para doce distante"
+                    else
+                        reached=false
+                    end
+                elseif riskCandy.mode=="ground" then
                     reached=moveGroundToCandy(sweet,hum,root,id)
                 else
                     reached=flyToCandy(sweet,hum,root,id)
@@ -3294,9 +3336,9 @@ end)
 uiNote(aim,"PC: segure o direito. Celular: toque AIM. Em Mouse, a camera aponta para colocar o alvo perto do cursor; em Screen, no centro da tela. O servidor decide acertos.",76)
 local aimDebug=uiNote(aim,"🎯 AIM V10: aguardando personagem e cargos...",86)
 
--- MINECRAFT EDITION V12: AUTO GUN FURTIVO / MENU CORRIGIDO (CAMINHADA + RECUO + TP DE RESERVA)
+-- AUTO GUN: TELEPORTE ATE A ARMA E RETORNO AO LOCAL ORIGINAL
 -- O servidor continua validando a coleta; teleporte local nao cria arma.
-local stealthGun={enabled=false,token=0,radius=45,teleportFallback=true,
+local stealthGun={enabled=false,token=0,radius=45,teleportFallback=false,
     status="Desligado",retreating=false,savedSpeed=nil,speedHumanoid=nil}
 function stealthGun.stealthStatus(message)
     stealthGun.status=message
@@ -3497,37 +3539,11 @@ function stealthGun.stealthGunLoop(token)
                     stealthGun.stealthStatus("Procurando GunDrop no mapa...")
                     task.wait(.6)
                 else
-                    local danger=stealthGun.getDangerRoot()
                     local origin=root.CFrame
-                    if danger and (danger.Position-root.Position).Magnitude<=stealthGun.radius then
-                        stealthGun.retreatFromMurderer(token,origin.Position)
-                    elseif danger and (danger.Position-pos).Magnitude<=stealthGun.radius then
-                        stealthGun.stealthStatus("Murderer perto da GunDrop; esperando rota segura")
-                        task.wait(.8)
-                    else
-                        stealthGun.stealthStatus("Calculando caminho longe do Murderer...")
-                        local route=stealthGun.safeGunRoute(root.Position,pos,danger)
-                        if not stealthGun.stealthActive(token) then break end
-                        if route then
-                            stealthGun.stealthStatus("Andando pela rota segura...")
-                            local outcome=stealthGun.walkGunRoute(token,route,origin.Position,drop)
-                            if outcome=="arrived" and stealthGun.stealthActive(token) then
-                                stealthGun.tryGunPickup(drop)
-                                stealthGun.stealthStatus(currentTool("Gun") and "Gun coletada!" or "Na arma: aguardando coleta do jogo")
-                            elseif outcome=="threat" then
-                                stealthGun.stealthStatus("Murderer detectado; recalculando rota...")
-                            elseif outcome=="stuck" then
-                                stealthGun.stealthStatus("Caminho bloqueado; recalculando...")
-                            end
-                            task.wait(.5)
-                        elseif stealthGun.teleportFallback then
-                            stealthGun.quickGunFallback(token,drop,origin)
-                            task.wait(1)
-                        else
-                            stealthGun.stealthStatus("Nao encontrou caminho seguro")
-                            task.wait(1)
-                        end
-                    end
+                    -- TP direto ate a GunDrop e retorno imediato ao ponto original.
+                    -- A coleta continua sujeita a validacao do servidor do jogo.
+                    stealthGun.quickGunFallback(token,drop,origin)
+                    task.wait(1)
                 end
             end
         end
@@ -3551,9 +3567,9 @@ end
 uiSection(innocent,"🔫 ARMA DO SHERIFF")
 uiToggle(innocent,"Notify GunDrop",true,function(v)state.gunAlerts=v end)
 uiButton(innocent,"Grab Gun",grabGun)
-uiToggle(innocent,"Auto Grab Gun • MODO FURTIVO",false,stealthGun.setStealthGun)
+uiToggle(innocent,"AUTO GRAB GUN",false,stealthGun.setStealthGun)
 uiSlider(innocent,"Distancia de seguranca do Murderer",25,100,45,5,function(v)stealthGun.radius=v end)
-uiToggle(innocent,"TP rapido se nao houver caminho",true,function(v)stealthGun.teleportFallback=v end)
+uiToggle(innocent,"TP rapido se nao houver caminho",false,function(v)stealthGun.teleportFallback=v end)
 stealthGun.statusLabel=uiNote(innocent,"🔫 AUTO GUN: Desligado",65)
 uiNote(innocent,"Anda com Pathfinding, evita o Murderer conhecido e recua a 50 studs/s por 3s. Sem rota: tenta TP e retorna ao inicio. Coleta real depende do servidor e da mecanica da arma.",75)
 uiButton(innocent,"Grab Gun & Shoot Murderer",function()
@@ -4538,6 +4554,31 @@ do
     local design=addPage("blackdesign","◆","DESIGN LAB")
     local photo=addPage("blacklens","◉","LENS STUDIO")
     local toolsPage=addPage("blacktools","＋","UTILITÁRIOS")
+
+    -- AUTO CLICK DE TESTE: atualiza somente um contador visual nesta interface.
+    -- Não clica em jogadores, ferramentas, armas ou botões de combate.
+    uiSection(toolsPage,"AUTO CLICK • TESTE VISUAL")
+    local demoClicks=0
+    local demoStatus=uiNote(toolsPage,"Cliques de teste: 0\nEstado: desligado",48)
+    local autoClickDemo=false
+    uiToggle(toolsPage,"Ativar Auto Click de teste",false,function(on)
+        autoClickDemo=on
+        demoStatus.Text="Cliques de teste: "..demoClicks.."\nEstado: "..(on and "rodando" or "desligado")
+        if on then
+            task.spawn(function()
+                while running and autoClickDemo do
+                    demoClicks+=1
+                    demoStatus.Text="Cliques de teste: "..demoClicks.."\nEstado: rodando"
+                    task.wait(1)
+                end
+            end)
+        end
+    end)
+    uiButton(toolsPage,"Zerar contador de teste",function()
+        demoClicks=0
+        demoStatus.Text="Cliques de teste: 0\nEstado: "..(autoClickDemo and "rodando" or "desligado")
+    end)
+
     local accents={
         ["Vermelho"]=Color3.fromRGB(230,67,79),
         ["Branco"]=Color3.fromRGB(235,235,242),

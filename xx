@@ -1311,6 +1311,8 @@ local function coinAvailable(coin)
     if not coin or not coin:IsA("BasePart") or not coin.Parent then return false end
     if coin:GetAttribute("Collected")==true then return false end
     local name=coin.Name:lower()
+    -- CandyCane2 e decoracao do mapa, nao e moeda/coletavel.
+    if name:find("candycane",1,true) then return false end
     if name=="coinvisual" or name:find("hitbox",1,true) or name:find("detector",1,true) then return false end
 
     local visual=coin:FindFirstChild("CoinVisual",true)
@@ -1689,6 +1691,8 @@ end
 local candyNames={"candy","candies","sweet","doce","doces","treat","bonbon","halloweencoin","coin_server","moeda"}
 local function isNamedCandy(name)
     local n=tostring(name or ""):lower()
+    -- CandyCane2 e enfeite/objeto do mapa; nunca deve virar destino do farm.
+    if n:find("candycane",1,true) then return false end
     if n:find("container",1,true) or n:find("visual",1,true) then return false end
     if n=="coin" or n=="coins" or n=="moeda" or n=="moedas" or n=="coin_server" then return true end
     for _,word in ipairs(candyNames) do
@@ -1731,7 +1735,8 @@ local function candyTargets(root)
         local container=map and map:FindFirstChild("CoinContainer") or nil
         if container then
             for _,obj in ipairs(container:GetChildren()) do
-                if candyValid(obj) and not seen[obj] then
+                -- So considera nomes conhecidos de coletaveis; ignora decoracoes.
+                if isNamedCandy(obj.Name) and candyValid(obj) and not seen[obj] then
                     seen[obj]=true
                     candidates[#candidates+1]=obj
                 end

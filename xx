@@ -74,7 +74,7 @@ local gui = make("ScreenGui", {
 local window = make("Frame",{
     Name="MainWindow",Position=UDim2.fromScale(.5,.5),AnchorPoint=Vector2.new(.5,.5),
     Size=UDim2.new(.94,0,0,530),BackgroundColor3=palette.bg,
-    BorderSizePixel=0,ClipsDescendants=true,Visible=true
+    BorderSizePixel=0,ClipsDescendants=true,Visible=false
 },gui)
 corner(window,18)
 local mainStroke=stroke(window,palette.sky,2)
@@ -86,6 +86,58 @@ make("UIGradient",{
         ColorSequenceKeypoint.new(1,Color3.fromRGB(7,5,15))
     }),Rotation=55
 },window)
+
+-- TELA DE ENTRADA: o menu só aparece depois da validação do código.
+-- O código é comparado por hash para não ficar escrito diretamente no arquivo.
+local accessGate=make("Frame",{
+    Name="AccessGate",Size=UDim2.fromScale(1,1),Position=UDim2.fromScale(0,0),
+    BackgroundColor3=palette.bg,BorderSizePixel=0,ZIndex=90
+},gui)
+local gatePanel=make("Frame",{
+    Name="GatePanel",AnchorPoint=Vector2.new(.5,.5),Position=UDim2.fromScale(.5,.5),
+    Size=UDim2.new(.88,0,0,270),BackgroundColor3=palette.surface,
+    BorderSizePixel=0,ZIndex=91
+},accessGate)
+corner(gatePanel,18)
+stroke(gatePanel,palette.sky,2)
+make("UIGradient",{Rotation=45,Color=ColorSequence.new({
+    ColorSequenceKeypoint.new(0,Color3.fromRGB(35,17,58)),
+    ColorSequenceKeypoint.new(1,Color3.fromRGB(12,7,24))
+})},gatePanel)
+local gateTitle=label(gatePanel,"INFINITY X",22,palette.white,true,Enum.TextXAlignment.Center)
+gateTitle.Position=UDim2.fromOffset(12,22);gateTitle.Size=UDim2.new(1,-24,0,34);gateTitle.ZIndex=92
+local gateStatus=label(gatePanel,"Dono está arrumando para acessar o menu",12,palette.sky,true,Enum.TextXAlignment.Center)
+gateStatus.Position=UDim2.fromOffset(15,65);gateStatus.Size=UDim2.new(1,-30,0,42);gateStatus.ZIndex=92
+local keyBox=make("TextBox",{
+    Name="AccessKey",Position=UDim2.new(.08,0,0,125),Size=UDim2.new(.84,0,0,42),
+    BackgroundColor3=palette.raised,TextColor3=palette.white,PlaceholderColor3=palette.muted,
+    PlaceholderText="Digite a chave de acesso",Text="",ClearTextOnFocus=false,
+    Font=Enum.Font.Gotham,TextSize=16,BorderSizePixel=0,
+    TextXAlignment=Enum.TextXAlignment.Center,ZIndex=92
+},gatePanel)
+corner(keyBox,9);stroke(keyBox,palette.border,1)
+local enterButton=button(gatePanel,"ACESSAR MENU",palette.border,13)
+enterButton.Position=UDim2.new(.08,0,0,181);enterButton.Size=UDim2.new(.84,0,0,40);enterButton.ZIndex=92
+local gateFeedback=label(gatePanel,"",11,palette.amber,true,Enum.TextXAlignment.Center)
+gateFeedback.Position=UDim2.new(0,12,1,-31);gateFeedback.Size=UDim2.new(1,-24,0,20);gateFeedback.ZIndex=92
+local function validateAccess()
+    local value=keyBox.Text
+    local hash=5381
+    for index=1,#value do
+        hash=(hash*33+string.byte(value,index))%4294967296
+    end
+    if hash==2088293969 then
+        accessGate:Destroy()
+        window.Visible=true
+    else
+        gateFeedback.Text="Chave incorreta. Tente novamente."
+        keyBox.Text=""
+    end
+end
+enterButton.MouseButton1Click:Connect(validateAccess)
+keyBox.FocusLost:Connect(function(enterPressed)
+    if enterPressed then validateAccess() end
+end)
 
 -- Detalhes discretos do painel, sem texturas de blocos.
 local minecraftDecor = {}

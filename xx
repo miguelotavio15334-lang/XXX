@@ -1,4 +1,4 @@
--- INFINITY X V23 | interface Dark Black; recursos e efeitos opcionais preservados.
+-- INFINITY X V26 | Professional Purple Neon UI; recursos preservados.
 -- LocalScript em StarterPlayerScripts para testes no Roblox Studio.
 
 local Players = game:GetService("Players")
@@ -14,19 +14,19 @@ if type(_G.FireBladeMM2Cleanup)=="function" then pcall(_G.FireBladeMM2Cleanup) e
 local previous = parent:FindFirstChild("FireBladeMM2Menu")
 if previous then previous:Destroy() end
 
--- Paleta monocromatica, com vermelho para alertas e destaques.
+-- Paleta profissional Purple Neon.
 local palette = {
-    bg = Color3.fromRGB(10,10,10),
-    surface = Color3.fromRGB(15,15,15),
-    raised = Color3.fromRGB(22,22,22),
-    border = Color3.fromRGB(65,20,25),
-    sky = Color3.fromRGB(235,235,242),
-    white = Color3.fromRGB(248,248,250),
-    muted = Color3.fromRGB(173,173,185),
-    danger = Color3.fromRGB(255,30,30),
-    good = Color3.fromRGB(105,12,18),
-    violet = Color3.fromRGB(98,98,115),
-    amber = Color3.fromRGB(237,178,85)
+    bg = Color3.fromRGB(8,5,18),
+    surface = Color3.fromRGB(17,10,32),
+    raised = Color3.fromRGB(31,18,54),
+    border = Color3.fromRGB(115,48,190),
+    sky = Color3.fromRGB(205,145,255),
+    white = Color3.fromRGB(250,244,255),
+    muted = Color3.fromRGB(184,160,205),
+    danger = Color3.fromRGB(190,70,255),
+    good = Color3.fromRGB(105,45,155),
+    violet = Color3.fromRGB(145,70,255),
+    amber = Color3.fromRGB(230,170,255)
 }
 
 
@@ -60,8 +60,8 @@ local function button(par, text, bg, size)
         TextStrokeColor3=Color3.fromRGB(15,15,19),TextStrokeTransparency=.75,
         BorderSizePixel=0,AutoButtonColor=true
     },par)
-    corner(b,0)
-    make("UIStroke",{Color=Color3.fromRGB(54,54,62),Thickness=2},b)
+    corner(b,10)
+    make("UIStroke",{Color=palette.border,Thickness=1,Transparency=.28},b)
     return b
 end
 
@@ -77,36 +77,13 @@ local window = make("Frame",{
     BorderSizePixel=0,ClipsDescendants=true,Visible=true
 },gui)
 corner(window,18)
--- BOTAO DE EMERGENCIA: fica disponivel mesmo se outra parte do codigo falhar.
-do
-local emergency = Instance.new("TextButton")
-emergency.Name = "AbrirMenuEmergencia"
-emergency.Text = "BLACK HUB"
-emergency.Font = Enum.Font.GothamBold
-emergency.TextSize = 14
-emergency.TextColor3 = Color3.fromRGB(255,255,255)
-emergency.BackgroundColor3 = Color3.fromRGB(30,30,38)
-emergency.BorderSizePixel = 0
-emergency.Size = UDim2.fromOffset(145,42)
-emergency.Position = UDim2.new(0,12,0,12)
-emergency.ZIndex = 99
-emergency.Visible = true
-emergency.Parent = gui
-corner(emergency,12)
-stroke(emergency,Color3.fromRGB(230,67,79),2)
-emergency.MouseButton1Click:Connect(function()
-    window.Visible = not window.Visible
-    window.ZIndex = 10
-end)
-end -- launcher de emergencia
-
 local mainStroke=stroke(window,palette.sky,2)
 make("UISizeConstraint",{MinSize=Vector2.new(285,325),MaxSize=Vector2.new(760,570)},window)
 make("UIGradient",{
     Color=ColorSequence.new({
-        ColorSequenceKeypoint.new(0,Color3.fromRGB(32,32,39)),
-        ColorSequenceKeypoint.new(.51,Color3.fromRGB(19,19,25)),
-        ColorSequenceKeypoint.new(1,Color3.fromRGB(12,12,16))
+        ColorSequenceKeypoint.new(0,Color3.fromRGB(25,13,43)),
+        ColorSequenceKeypoint.new(.52,Color3.fromRGB(13,8,25)),
+        ColorSequenceKeypoint.new(1,Color3.fromRGB(7,5,15))
     }),Rotation=55
 },window)
 
@@ -118,18 +95,18 @@ for i=1,10 do
         BackgroundTransparency=.92,BorderSizePixel=0,ZIndex=1},window)
     minecraftDecor[#minecraftDecor+1]=mark
 end
-local header=make("Frame",{Size=UDim2.new(1,0,0,78),BackgroundColor3=palette.surface,BorderSizePixel=0,Active=true},window)
+local header=make("Frame",{Size=UDim2.new(1,0,0,78),BackgroundColor3=Color3.fromRGB(20,11,36),BorderSizePixel=0,Active=true},window)
 local grassTop=make("Frame",{Name="TopAccent",Size=UDim2.new(1,0,0,3),
     BackgroundColor3=palette.danger,BorderSizePixel=0,ZIndex=2},header)
 local craftIcon=make("Frame",{Name="BrandIcon",Position=UDim2.fromOffset(15,22),
     Size=UDim2.fromOffset(32,32),BackgroundColor3=palette.raised,BorderSizePixel=0,ZIndex=4},header)
 corner(craftIcon,8)
 stroke(craftIcon,palette.danger,1)
-local brand=label(craftIcon,"B",20,palette.white,true,Enum.TextXAlignment.Center)
+local brand=label(craftIcon,"✦",20,palette.white,true,Enum.TextXAlignment.Center)
 brand.Size=UDim2.fromScale(1,1);brand.ZIndex=5
 local htitle=label(header,"INFINITY X",19,palette.white,true)
-htitle.Position=UDim2.fromOffset(58,12);htitle.Size=UDim2.new(1,-125,0,32)
-local hsubtitle=label(header,"MM2  •  DARK BLACK  •  V23",11,palette.sky,true)
+htitle.Position=UDim2.fromOffset(58,10);htitle.Size=UDim2.new(1,-125,0,34)
+local hsubtitle=label(header,"PRO EDITION  •  PURPLE NEON  •  V26",11,palette.sky,true)
 hsubtitle.Position=UDim2.fromOffset(59,46);hsubtitle.Size=UDim2.new(1,-115,0,18)
 local close=button(header,"×",palette.raised,20)
 close.Size=UDim2.fromOffset(36,32);close.Position=UDim2.new(1,-45,0,24)
@@ -141,8 +118,8 @@ make("UIGradient",{Rotation=0,Color=ColorSequence.new({
     ColorSequenceKeypoint.new(1,palette.violet)
 })},line)
 make("UIGradient",{Rotation=0,Color=ColorSequence.new({
-    ColorSequenceKeypoint.new(0,Color3.fromRGB(36,36,44)),
-    ColorSequenceKeypoint.new(1,Color3.fromRGB(18,18,23))
+    ColorSequenceKeypoint.new(0,Color3.fromRGB(37,20,62)),
+    ColorSequenceKeypoint.new(1,Color3.fromRGB(15,8,27))
 })},header)
 local animatedBorder=make("UIGradient",{Rotation=0,Color=ColorSequence.new({
     ColorSequenceKeypoint.new(0,palette.sky),
@@ -176,7 +153,7 @@ end
 
 
 -- ABAS DO MENU ORIGINAL: Character, ESP, Aimbot, Innocent, Murder, Sheriff, Settings.
--- Reimplementadas sem WindUI/Drawing/gethui obrigatorios; Farm Moeda e RISCO Doces.
+-- Reimplementadas sem WindUI/Drawing/gethui obrigatorios; Farm Moeda e SEGURO Doces.
 -- A efetividade de acoes de partida depende das instancias presentes no jogo.
 local ReplicatedStorage=game:GetService("ReplicatedStorage")
 local PathfindingService=game:GetService("PathfindingService")
@@ -195,8 +172,8 @@ local state={
     aimLeadMode="Auto",aimLockTolerance=1.5,aimScanInterval=.025,
     autoGrab=false,evasion=false,evasionRadius=35,killAll=false,attackDelay=.5,
     dodge=false,shotType="Default",shotSize=65,shotButton=false,
-    hitboxes=false,hitboxSize=5,hitboxColor=Color3.fromRGB(255,62,70),
-    noclip=false,antiAFK=false
+    hitboxes=false,hitboxSize=5,hitboxColor=Color3.fromRGB(210,105,255),
+    noclip=false,antiAFK=true
 }
 
 -- FIRE BLADE V2: preferencias locais, diagnósticos e módulos visuais.
@@ -832,7 +809,7 @@ end
 -- ESP ORIGINAL V9: cores dos cargos independentes do tema verde da interface.
 local function getRoleColor(p)
     local r=roles[p.Name] and roles[p.Name].Role
-    if r=="Murderer" then return Color3.fromRGB(255,62,70),state.espMurder end
+    if r=="Murderer" then return Color3.fromRGB(210,105,255),state.espMurder end
     if r=="Sheriff" then return Color3.fromRGB(0,170,255),state.espSheriff end
     if r=="Hero" then return Color3.fromRGB(252,225,94),state.espSheriff end
     if r=="Innocent" then return Color3.fromRGB(70,210,144),state.espInnocent end
@@ -932,12 +909,12 @@ local function updateGunAlerts()
 end
 
 -- COMPONENTES REUTILIZAVEIS DO MENU
-local side=make("ScrollingFrame",{Name="Sidebar",BackgroundColor3=Color3.fromRGB(19,19,24),
+local side=make("ScrollingFrame",{Name="Sidebar",BackgroundColor3=Color3.fromRGB(13,8,25),
     BorderSizePixel=0,Position=UDim2.fromOffset(9,87),Size=UDim2.new(0,153,1,-97),
     ScrollBarThickness=3,ScrollBarImageColor3=palette.sky,CanvasSize=UDim2.new(),
     AutomaticCanvasSize=Enum.AutomaticSize.Y},window)
-corner(side,0)
-stroke(side,Color3.fromRGB(50,50,58),2)
+corner(side,13)
+stroke(side,palette.border,1,.35)
 make("UIListLayout",{SortOrder=Enum.SortOrder.LayoutOrder,Padding=UDim.new(0,5)},side)
 make("UIPadding",{PaddingTop=UDim.new(0,7),PaddingLeft=UDim.new(0,5),PaddingRight=UDim.new(0,5),PaddingBottom=UDim.new(0,10)},side)
 local pages={}
@@ -955,9 +932,9 @@ local function addPage(id,icon,title)
     }
     tab.Visible = not hiddenTabs[id]
     tab.LayoutOrder=tabCount
-    tab.Size=UDim2.new(1,-3,0,38)
+    tab.Size=UDim2.new(1,-3,0,40)
     local tabEdge=make("Frame",{
-        Name="GrassAccent",Size=UDim2.new(0,5,1,-7),
+        Name="GrassAccent",Size=UDim2.new(0,4,1,-9),
         Position=UDim2.fromOffset(1,3),BackgroundColor3=palette.sky,
         BorderSizePixel=0,Visible=false
     },tab)
@@ -991,7 +968,7 @@ local function addPage(id,icon,title)
             end
             local nav=pageButtons[key]
             if nav then
-                nav.BackgroundColor3=selected and Color3.fromRGB(85,31,40) or palette.raised
+                nav.BackgroundColor3=selected and Color3.fromRGB(70,31,112) or palette.raised
                 nav.ZIndex=7
                 local edge=nav:FindFirstChild("GrassAccent")
                 if edge then edge.Visible=selected end
@@ -1017,7 +994,7 @@ local function choosePage(id)
         end
         local nav=pageButtons[key]
         if nav then
-            nav.BackgroundColor3=selected and Color3.fromRGB(85,31,40) or palette.raised
+            nav.BackgroundColor3=selected and Color3.fromRGB(70,31,112) or palette.raised
             nav.ZIndex=7
             local edge=nav:FindFirstChild("GrassAccent")
             if edge then edge.Visible=selected end
@@ -1029,9 +1006,9 @@ end
 local function paneRow(page,height)
     local frame=make("Frame",{Name="CraftSlot",Size=UDim2.new(1,-3,0,height),
         BackgroundColor3=palette.surface,BorderSizePixel=0},page)
-    corner(frame,0);stroke(frame,palette.border,2,.13)
+    corner(frame,11);stroke(frame,palette.border,1,.38)
     make("Frame",{Name="SlotBevel",Size=UDim2.new(1,-4,0,3),Position=UDim2.fromOffset(2,2),
-        BackgroundColor3=Color3.fromRGB(76,76,86),BackgroundTransparency=.48,
+        BackgroundColor3=Color3.fromRGB(133,83,190),BackgroundTransparency=.72,
         BorderSizePixel=0,ZIndex=1},frame)
     make("Frame",{Name="SlotSide",Size=UDim2.new(0,4,1,-10),Position=UDim2.fromOffset(0,5),
         BackgroundColor3=palette.sky,BackgroundTransparency=.3,
@@ -1147,6 +1124,7 @@ local function uiDrop(page,title,opts,initial,fn)
     return choose
 end
 
+local dashboard=addPage("dashboard","✦","PURPLE HUB")
 local main=addPage("main","","INÍCIO")
 local character=addPage("character","🧍","PERSONAGEM")
 local esp=addPage("esp","👁","ESP")
@@ -1165,9 +1143,18 @@ local avatarFXPage=addPage("avatarfx","","EFEITOS DO AVATAR")
 local purplePage=addPage("purplefx","","TEMA / INTERFACE")
 
 
-uiSection(main," INFINITY X • V23")
-uiSection(purplePage,"DARK BLACK — PERSONALIZACAO")
-uiNote(purplePage,"Interface escura, texto branco, detalhes vermelhos e efeitos opcionais.")
+uiSection(dashboard,"✦ PURPLE NEON HUB  /  CONTROL CENTER")
+uiNote(dashboard,"MENU V26 • Interface profissional Purple Neon. Acesso rápido aos farms, personagem, ESP e configurações.",66)
+uiButton(dashboard,"🪙 Abrir Auto Farm",function() choosePage("farm") end)
+uiButton(dashboard,"🧍 Abrir Personagem",function() choosePage("character") end)
+uiButton(dashboard,"👁 Abrir ESP",function() choosePage("esp") end)
+uiButton(dashboard,"⚙ Abrir Settings",function() choosePage("settings") end)
+uiNote(dashboard,"SEGURO corrigido: agora seleciona somente moedas/coletáveis válidos do CoinContainer, usando a mesma checagem visual do farm normal. Objetos aleatórios do mapa são ignorados.",78)
+
+uiSection(main," INFINITY X • V26")
+choosePage("dashboard")
+uiSection(purplePage,"PURPLE NEON — NOVA INTERFACE")
+uiNote(purplePage,"Nova interface Purple Neon: fundo violeta escuro, bordas neon, destaques roxos e partículas opcionais.")
 uiToggle(purplePage,"Linhas discretas do fundo",true,function(on)
     for _,pixel in ipairs(minecraftDecor) do
         if pixel and pixel.Parent and pixel.Name=="PixelPedra" then pixel.Visible=on end
@@ -1200,7 +1187,7 @@ uiButton(purplePage,"🎯 Abrir a aba AIMBOT",function()
     choosePage("aimbot")
 end)
 
-uiNote(main,"Abas CHARACTER, ESP, AIMBOT, INNOCENT, MURDER, SHERIFF e SETTINGS. AUTO FARM MOEDA + ANDAR RÁPIDO + RISCO DOCES AIR WALK + FARM INTELIGENTE.")
+uiNote(main,"Abas CHARACTER, ESP, AIMBOT, INNOCENT, MURDER, SHERIFF e SETTINGS. AUTO FARM MOEDA + ANDAR RÁPIDO + SEGURO DOCES AIR WALK + FARM INTELIGENTE.")
 local roleText=uiNote(main,"Cargo: verificando...  •  Sistema: ON")
 uiButton(main,"Atualizar cargo da partida",function()
     fetchRoles(true);notify("Cargo atual: "..state.role)
@@ -1237,8 +1224,8 @@ local function chooseSmartTarget(candidates)
     end
     return best or candidates[1]
 end
-uiSection(farmPage,"🧠 FARM INTELIGENTE")
-uiNote(farmPage,"Prioriza os alvos mais proximos e considera a distancia ate o proximo item. Evita atravessar o mapa sem necessidade. Funciona com moedas e doces.")
+uiSection(farmPage,"🧠 SMART TARGET — SELEÇÃO INTELIGENTE")
+uiNote(farmPage,"SMART TARGET: seleciona apenas coletáveis válidos, prioriza os mais próximos e considera o próximo destino para evitar rotas desnecessárias. Funciona com moedas e doces.")
 uiToggle(farmPage,"🧠 Ativar Farm Inteligente",true,function(on)
     smartFarm.enabled=on
     smartFarm.decision=on and "Planejamento de rota ligado" or "Modo normal: item mais proximo"
@@ -1252,7 +1239,7 @@ uiToggle(farmPage,"🚀 Auto Farm Inteligente V2",true,function(on)
     smartFarmV2.teleported=setmetatable({},{__mode="k"})
     notify(on and "Auto Farm Inteligente V2 ativado" or "Auto Farm Inteligente V2 desativado")
 end)
-uiNote(farmPage,"V2: se o coletavel estiver a 150+ studs, faz um unico TP ate ele. Sem alvos, os farms RISCO mantem o personagem suspenso.",52)
+uiNote(farmPage,"V2: se o coletavel estiver a 150+ studs, faz um unico TP ate ele. Sem alvos, os farms SEGURO mantem o personagem suspenso.",52)
 
 -- Compatibilidade com chamadas antigas: sem reset global por tempo ou por quantidade.
 local function registerFarmCollection() end
@@ -1260,11 +1247,31 @@ local function registerFarmCollection() end
 -- AUTO FARM DE MOEDAS: baseado em MapID / CoinContainer / CoinVisual / Collected.
 -- Sem coletar a distancia. A movimentacao e local; o servidor decide se a moeda foi recebida.
 local coinFarm={
-    enabled=false, speed=25, walkFastSpeed=50, mode="normal", tpTimeout=.65, tpMinWait=2, tpMaxWait=5, radius=350,
+    enabled=false, speed=25, walkFastSpeed=100, mode="normal", tpTimeout=.65, tpMinWait=2, tpMaxWait=5, radius=350,
     goalEnabled=false, goal=100, collected=0, elapsed=0, startedAt=nil,
     token=0, tween=nil, status="Desligado", blocked=setmetatable({},{__mode="k"}),
-    noCoinSince=nil, noCoinMap=nil, noCoinHumanoid=nil, noCoinResetPending=false
+    noCoinSince=nil, noCoinMap=nil, noCoinHumanoid=nil, noCoinResetPending=false,
+    walkSpeedHumanoid=nil, walkSpeedBefore=nil
 }
+local function restoreCoinWalkSpeed()
+    local oldHum=coinFarm.walkSpeedHumanoid
+    if oldHum and oldHum.Parent and coinFarm.walkSpeedBefore then
+        pcall(function() oldHum.WalkSpeed=coinFarm.walkSpeedBefore end)
+    end
+    coinFarm.walkSpeedHumanoid=nil
+    coinFarm.walkSpeedBefore=nil
+end
+local function applyCoinWalkSpeed(hum)
+    if not hum or not hum.Parent then return end
+    if coinFarm.walkSpeedHumanoid~=hum then
+        restoreCoinWalkSpeed()
+        coinFarm.walkSpeedHumanoid=hum
+        coinFarm.walkSpeedBefore=hum.WalkSpeed
+    end
+    if hum.WalkSpeed~=coinFarm.walkFastSpeed then
+        hum.WalkSpeed=coinFarm.walkFastSpeed
+    end
+end
 local function farmElapsed()
     return coinFarm.elapsed+(coinFarm.startedAt and math.max(0,os.clock()-coinFarm.startedAt) or 0)
 end
@@ -1311,8 +1318,6 @@ local function coinAvailable(coin)
     if not coin or not coin:IsA("BasePart") or not coin.Parent then return false end
     if coin:GetAttribute("Collected")==true then return false end
     local name=coin.Name:lower()
-    -- CandyCane2 e decoracao do mapa, nao e moeda/coletavel.
-    if name:find("candycane",1,true) then return false end
     if name=="coinvisual" or name:find("hitbox",1,true) or name:find("detector",1,true) then return false end
 
     local visual=coin:FindFirstChild("CoinVisual",true)
@@ -1333,6 +1338,23 @@ local function coinAvailable(coin)
     return visibleCoinPart(coin)
 end
 
+local function coinNearAnotherPlayer(coin)
+    -- Evita escolher uma moeda que outro jogador ja esta disputando/coletando.
+    -- No Studio, esta verificacao usa a posicao replicada dos outros personagens.
+    for _,other in ipairs(Players:GetPlayers()) do
+        if other~=player then
+            local character=other.Character
+            local otherRoot=character and character:FindFirstChild("HumanoidRootPart")
+            local otherHum=character and character:FindFirstChildOfClass("Humanoid")
+            if otherRoot and otherHum and otherHum.Health>0
+                and (otherRoot.Position-coin.Position).Magnitude<=12 then
+                return true
+            end
+        end
+    end
+    return false
+end
+
 local function nearestCoin(root)
     local map=farmMap()
     if not map then return nil,false end
@@ -1340,7 +1362,7 @@ local function nearestCoin(root)
     if not container then return nil,false end
     local options={}
     for _,coin in ipairs(container:GetDescendants()) do
-        if coinAvailable(coin) and (coinFarm.blocked[coin] or 0)<=os.clock() then
+        if coinAvailable(coin) and not coinNearAnotherPlayer(coin) and (coinFarm.blocked[coin] or 0)<=os.clock() then
             local distance=(root.Position-coin.Position).Magnitude
             if distance<=coinFarm.radius then
                 table.insert(options,{obj=coin,pos=coin.Position,d=distance})
@@ -1356,6 +1378,7 @@ local function nearestCoin(root)
 end
 local function stopCoinFarm()
     coinFarm.enabled=false
+    restoreCoinWalkSpeed()
     -- Cancela a contagem imediatamente quando o Auto Farm e desligado.
     coinFarm.noCoinSince=nil
     coinFarm.noCoinMap=nil
@@ -1379,6 +1402,9 @@ local function farmCoinLoop(token)
             farmStatus("Aguardando personagem vivo / próxima rodada...")
             task.wait(.5)
         else
+            if coinFarm.mode=="walkfast" then
+                applyCoinWalkSpeed(hum)
+            end
             local activeMap=farmMap()
             if activeMap and (coinFarm.noCoinMap~=activeMap or coinFarm.noCoinHumanoid~=hum) then
                 coinFarm.noCoinMap=activeMap
@@ -1387,10 +1413,10 @@ local function farmCoinLoop(token)
                 coinFarm.noCoinResetPending=false
             end
             if activeMap and coinFarm.noCoinSince and not coinFarm.noCoinResetPending
-                and os.clock()-coinFarm.noCoinSince>=20 then
+                and os.clock()-coinFarm.noCoinSince>=10 then
                 coinFarm.noCoinResetPending=true
-                farmStatus("20 segundos sem coletar moeda nesta rodada. Reiniciando...")
-                notify("20 segundos sem coletar moedas! Reiniciando personagem...")
+                farmStatus("10 segundos sem coletar moeda. Reiniciando personagem...")
+                notify("10 segundos sem coleta! Reiniciando personagem...")
                 pcall(function() hum.Health=0 end)
                 task.wait(.5)
             end
@@ -1412,7 +1438,7 @@ local function farmCoinLoop(token)
                 local visual=coin:FindFirstChild("CoinVisual",true)
                 local dist=(root.Position-coin.Position).Magnitude
                 local completed=true
-                if smartFarmV2.enabled and not fast and dist>=150 and not smartFarmV2.teleported[coin] then
+                if smartFarmV2.enabled and not fast and not walkingFast and dist>=150 and not smartFarmV2.teleported[coin] then
                     smartFarmV2.teleported[coin]=true
                     root.CFrame=CFrame.new(coin.Position+Vector3.new(0,3,0))*root.CFrame.Rotation
                     root.AssemblyLinearVelocity=Vector3.zero
@@ -1435,13 +1461,32 @@ local function farmCoinLoop(token)
                     else
                         completed=false
                     end
-                elseif dist>2.5 and coinAvailable(coin) and coin:IsDescendantOf(workspace) then
-                    local tween=TweenService:Create(root,TweenInfo.new(math.max(.05,dist/math.max(walkingFast and coinFarm.walkFastSpeed or coinFarm.speed,1)),Enum.EasingStyle.Linear),{CFrame=coin.CFrame})
-                    coinFarm.tween=tween
-                    tween:Play()
-                    local playback=tween.Completed:Wait()
-                    if coinFarm.tween==tween then coinFarm.tween=nil end
-                    completed=playback==Enum.PlaybackState.Completed
+                elseif dist>2.5 and coinAvailable(coin) and not coinNearAnotherPlayer(coin) and coin:IsDescendantOf(workspace) then
+                    if walkingFast then
+                        -- MoveTo usa a caminhada real do Humanoid; o slider altera WalkSpeed.
+                        applyCoinWalkSpeed(hum)
+                        hum:MoveTo(coin.Position)
+                        local deadline=os.clock()+math.clamp(dist/math.max(coinFarm.walkFastSpeed,1)*2.5+1,2,12)
+                        while running and coinFarm.enabled and coinFarm.token==token
+                            and hum.Health>0 and root.Parent and coin.Parent
+                            and coinAvailable(coin) and not coinNearAnotherPlayer(coin)
+                            and (root.Position-coin.Position).Magnitude>2.5
+                            and os.clock()<deadline do
+                            applyCoinWalkSpeed(hum)
+                            task.wait(.05)
+                        end
+                        completed=(root.Position-coin.Position).Magnitude<=2.5
+                        if not completed then
+                            pcall(function() hum:MoveTo(root.Position) end)
+                        end
+                    else
+                        local tween=TweenService:Create(root,TweenInfo.new(math.max(.05,dist/math.max(coinFarm.speed,1)),Enum.EasingStyle.Linear),{CFrame=coin.CFrame})
+                        coinFarm.tween=tween
+                        tween:Play()
+                        local playback=tween.Completed:Wait()
+                        if coinFarm.tween==tween then coinFarm.tween=nil end
+                        completed=playback==Enum.PlaybackState.Completed
+                    end
                 end
                 if not running or not coinFarm.enabled or coinFarm.token~=token then break end
                 if not coinAvailable(coin) or not coin:IsDescendantOf(workspace) then
@@ -1517,20 +1562,21 @@ local function startCoinFarm()
     farmStatus("Ativado. Procurando moedas...")
     local token=coinFarm.token
     task.spawn(function()
-        local ok,err=pcall(farmCoinLoop,token)
-        if not ok then
-            warn("[FIRE MM2 Auto Farm] "..tostring(err))
-            if coinFarm.token==token then
-                stopCoinFarm()
-                if setCoinFarmToggle then setCoinFarmToggle(false,false) end
-                notify("Erro no Auto Farm; veja o Output")
-            end
+        -- Erros pontuais nao desligam o Auto Farm: aguarda e retoma o mesmo token.
+        while running and coinFarm.enabled and coinFarm.token==token do
+            local ok,err=pcall(farmCoinLoop,token)
+            if ok then break end
+            warn("[INFINITY X Auto Farm Moedas - recuperacao] "..tostring(err))
+            if not running or not coinFarm.enabled or coinFarm.token~=token then break end
+            farmStatus("Erro temporario; recuperando automaticamente...")
+            notify("Auto Farm encontrou um erro temporario. Tentando continuar...")
+            task.wait(1.25)
         end
     end)
 end
 uiSection(farmPage,"🪙 AUTO FARM MOEDA")
-uiNote(farmPage,"RESET AUTOMÁTICO: todos os modos de farm somam as coletas confirmadas. Ao chegar em 40/40, seu personagem reinicia e o contador começa novamente.",58)
-uiNote(farmPage,"Se o Auto Farm de moedas ficar 20 segundos sem confirmar nenhuma coleta durante a rodada, reinicia o personagem automaticamente. Cada moeda confirmada reinicia a contagem. Detecta CoinContainer na rodada; o servidor precisa confirmar a coleta.")
+uiNote(farmPage,"AUTO FARM: sem limite fixo de 50 moedas. O contador continua enquanto o farm estiver ligado; a meta opcional fica desligada por padrão.",58)
+uiNote(farmPage,"Se passar 10 segundos sem confirmar uma coleta, o personagem reinicia. Após o respawn, o farm continua procurando moedas. Moedas próximas de outro jogador são ignoradas para reduzir disputa de alvo.")
 local setRiskFarmToggle, setGroundFarmToggle  -- Sempre um modo de movimento por vez.
 -- Dois botoes, um unico loop: os modos nao podem rodar simultaneamente.
 do
@@ -1565,14 +1611,18 @@ do
         changeMode(on,"tp")
     end)
     tpSetter=tp
-    local _,walkFast=uiToggle(farmPage,"⚡ RISCO (TESTE) — Farm rápido (50–75)",false,function(on)
+    local _,walkFast=uiToggle(farmPage,"⚡ AUTO FARM ANDANDO — Independente",false,function(on)
         changeMode(on,"walkfast")
     end)
     walkFastSetter=walkFast
-    uiSlider(farmPage,"Velocidade do Andar Rápido (studs/s)",50,75,50,1,function(value)
-        coinFarm.walkFastSpeed=math.clamp(value,50,75)
+    uiSlider(farmPage,"Velocidade real do personagem (WalkSpeed)",50,200,100,5,function(value)
+        coinFarm.walkFastSpeed=math.clamp(value,50,200)
+        if coinFarm.enabled and coinFarm.mode=="walkfast" then
+            local _,hum=getChar()
+            if hum and hum.Health>0 then applyCoinWalkSpeed(hum) end
+        end
     end)
-    uiNote(farmPage,"RISCO (TESTE): modo de coleta rápida caminhando até moedas visíveis, sem teleporte. Velocidade limitada a 50–75 studs/s.",58)
+    uiNote(farmPage,"Modo Andando: WalkSpeed real (50–200) e NoClip automatico no tronco/cabeca/bracos. Pes e pernas ficam com a colisao original para ajudar a manter o chao; Anti-Void continua ativo.",72)
     setCoinFarmToggle=function(on,callCallback)
         if on then
             normalSetter(true,callCallback)
@@ -1618,7 +1668,7 @@ uiButton(farmPage,"Zerar contador de moedas",function()
 end)
 uiNote(farmPage,"O contador usa o atributo Collected/desaparecimento da moeda: é uma estimativa, não um comprovante do saldo recebido. A coleta depende do servidor.")
 
--- AUTO FARM ☢️ RISCO DOCES
+-- AUTO FARM ☢️ SEGURO DOCES
 -- Procura doces do evento em CoinContainer (onde MM2 normalmente representa os coletaveis)
 -- e tambem pecas identificadas por Candy/Sweet/Doce/Treat. Se move ATE o doce, sem
 -- simular recebimento no servidor e sem coletar atraves de paredes a distancia.
@@ -1633,10 +1683,10 @@ local riskCandy={
     collectingActive=false, noCollectionSince=nil, watchHumanoid=nil,
     roundResets=0, roundCollected=0, roundMap=nil, roundHumanoid=nil, resetInProgress=false,
     huntTargets=0, huntAttacks=0, huntTargetName="", huntTried={},
-    finished=false, walkHumanoid=nil, walkSpeedBefore=nil -- velocidade original do boneco no RISCO Andando no Ar
+    finished=false, walkHumanoid=nil, walkSpeedBefore=nil -- velocidade original do boneco no SEGURO Andando no Ar
 }
 -- A caminhada suspensa usa AlignPosition para viajar; também ajusta WalkSpeed do
--- boneco enquanto o RISCO Andando no Ar estiver ativo. Ao sair, restaura o valor
+-- boneco enquanto o SEGURO Andando no Ar estiver ativo. Ao sair, restaura o valor
 -- anterior, inclusive quando o usuário tinha alterado a velocidade manualmente.
 local function restoreRiskGroundWalkSpeed()
     local oldHum=riskCandy.walkHumanoid
@@ -1675,7 +1725,7 @@ local function airMovementSpeed()
 end
 
 -- Temporizador separado da opção manual Kill All.
--- Inicia quando o RISCO está ligado e o cargo Murderer é confirmado em uma rodada.
+-- Inicia quando o SEGURO está ligado e o cargo Murderer é confirmado em uma rodada.
 local murderClock={map=nil,humanoid=nil,began=nil,autoUntil=nil,used=false}
 local function timedAuraOn()
     return murderClock.autoUntil~=nil and os.clock()<murderClock.autoUntil
@@ -1691,8 +1741,6 @@ end
 local candyNames={"candy","candies","sweet","doce","doces","treat","bonbon","halloweencoin","coin_server","moeda"}
 local function isNamedCandy(name)
     local n=tostring(name or ""):lower()
-    -- CandyCane2 e enfeite/objeto do mapa; nunca deve virar destino do farm.
-    if n:find("candycane",1,true) then return false end
     if n:find("container",1,true) or n:find("visual",1,true) then return false end
     if n=="coin" or n=="coins" or n=="moeda" or n=="moedas" or n=="coin_server" then return true end
     for _,word in ipairs(candyNames) do
@@ -1720,74 +1768,51 @@ end
 -- A lista eh reavaliada a cada 2 s ou quando o mapa ativo muda.
 local candyCache={map=nil,expire=0,items={},hasMap=false}
 local function activeCandyMap()
-    local m=farmMap()
-    if m then return m end
-    for _,child in ipairs(workspace:GetChildren()) do
-        if child:FindFirstChild("CoinContainer") then return child end
-    end
-    return nil
+    -- Usa o mesmo mapa validado pelo Auto Farm normal.
+    return farmMap()
 end
+
 local function candyTargets(root)
     local now=os.clock()
     local map=activeCandyMap()
     if candyCache.map~=map or now>=candyCache.expire then
         local candidates,seen={},{}
-        local container=map and map:FindFirstChild("CoinContainer") or nil
+        local container=map and map:FindFirstChild("CoinContainer",true) or nil
+
+        -- IMPORTANTE: SEGURO agora usa a MESMA validação do farm normal.
+        -- Só aceita peças reais/visíveis reconhecidas como Coin, Candy ou CoinVisual.
+        -- Não varre o Workspace inteiro nem segue objetos aleatórios com nomes parecidos.
         if container then
-            for _,obj in ipairs(container:GetChildren()) do
-                -- So considera nomes conhecidos de coletaveis; ignora decoracoes.
-                if isNamedCandy(obj.Name) and candyValid(obj) and not seen[obj] then
+            for _,obj in ipairs(container:GetDescendants()) do
+                if obj:IsA("BasePart") and coinAvailable(obj)
+                    and not seen[obj] then
                     seen[obj]=true
                     candidates[#candidates+1]=obj
                 end
             end
         end
-        local scanRoot=map or workspace
-        local characters={}
-        for _,p in ipairs(Players:GetPlayers()) do
-            if p.Character then characters[#characters+1]=p.Character end
-        end
-        for _,obj in ipairs(scanRoot:GetDescendants()) do
-            if (obj:IsA("BasePart") or obj:IsA("Model")) and isNamedCandy(obj.Name) then
-                local partOfPlayer=false
-                for _,char in ipairs(characters) do
-                    if obj:IsDescendantOf(char) then partOfPlayer=true;break end
-                end
-                if not partOfPlayer then
-                    local item=obj
-                    if obj:IsA("BasePart") and obj.Parent and obj.Parent:IsA("Model")
-                        and isNamedCandy(obj.Parent.Name) then
-                        item=obj.Parent
-                    end
-                    if not seen[item] and candyValid(item) then
-                        seen[item]=true
-                        candidates[#candidates+1]=item
-                    end
-                end
-            end
-        end
+
         candyCache.items=candidates
         candyCache.map=map
-        candyCache.hasMap=map~=nil or #candidates>0
-        candyCache.expire=now+(riskCandy.mode=="ground" and .9 or 2)
+        candyCache.hasMap=container~=nil
+        candyCache.expire=now+.45
     end
+
     local near={}
     for _,obj in ipairs(candyCache.items) do
-        if candyValid(obj) and (riskCandy.blocked[obj] or 0)<=now then
-            local pos=candyPosition(obj)
-            if pos then
-                local d=(root.Position-pos).Magnitude
-                if riskCandy.mode=="ground" or d<=riskCandy.radius then
-                    near[#near+1]={obj=obj,pos=pos,d=d}
-                end
+        if coinAvailable(obj) and (riskCandy.blocked[obj] or 0)<=now then
+            local pos=obj.Position
+            local d=(root.Position-pos).Magnitude
+            if d<=math.max(riskCandy.radius,coinFarm.radius) then
+                near[#near+1]={obj=obj,pos=pos,d=d}
             end
         end
     end
-    table.sort(near,function(a,b)return a.d<b.d end)
-    -- RISCO sempre prioriza o doce mais proximo em 3D (inclusive acima/abaixo).
-    -- O modo inteligente de MOEDAS permanece independente.
+
+    table.sort(near,function(a,b) return a.d<b.d end)
     if #near>0 then
-        smartFarm.decision=string.format("RISCO: doce mais proximo a %d studs (3D)",math.floor(near[1].d))
+        smartFarm.decision=string.format(
+            "SEGURO: moeda valida mais proxima a %d studs",math.floor(near[1].d))
     end
     return near,candyCache.hasMap
 end
@@ -1912,7 +1937,7 @@ local function approachCandy(sweet,hum,root,tokenId,hold)
 end
 
 -- AIR WALK vertical 3D: vai diretamente ate o doce, inclusive em outro andar.
--- Com NoClip automatico dos RISCOS, nao exige subir ate uma altura fixa antes.
+-- Com NoClip automatico dos SEGUROS, nao exige subir ate uma altura fixa antes.
 -- BETA fixa velocidade em 35 studs/s; normal fica entre 20–35. Coleta depende do servidor.
 local function flyToCandy(sweet,hum,root,tokenId)
     if not riskActive(hum,root,sweet,tokenId) then return false end
@@ -2032,11 +2057,11 @@ local function groundUnstuckTeleport(sweet,hum,root,tokenId,hold)
     if riskCandy.mode~="ground" or not riskActive(hum,root,sweet,tokenId) then return false end
     if hold and hold.Parent then hold.Position=root.Position end
     riskCandy.blocked[sweet]=os.clock()+v2.failedCooldown(sweet,7)
-    riskCandy.status="RISCO ANDANDO: sem avanço; trocando para o proximo doce..."
+    riskCandy.status="SEGURO ANDANDO: sem avanço; trocando para o proximo doce..."
     return false
 end
 
--- RISCO ANDANDO V2: rota direta 3D, um coletavel por vez, SEM esperar
+-- SEGURO ANDANDO V2: rota direta 3D, um coletavel por vez, SEM esperar
 -- PathfindingService calcular um caminho inteiro. Procura se apareceu outro
 -- coletavel nitidamente mais proximo e deixa o loop selecionar o novo alvo.
 -- Velocidade normal 20-45 studs/s; somente o BETA usa 75.
@@ -2061,9 +2086,8 @@ local function moveGroundToCandy(sweet,hum,root,tokenId)
         and root and root.Parent and player:GetAttribute("Alive")~=false do
         local now=os.clock()
         local pos=candyPosition(sweet)
-        -- Se o objeto desapareceu ao lado do personagem, a verificacao externa
-        -- ainda vai conferir se houve mudanca de Parent/Collected.
-        if not pos or not candyValid(sweet) then
+        -- Mantem o alvo sincronizado com a validacao do farm normal.
+        if not pos or not coinAvailable(sweet) then
             pcall(function() hum:Move(Vector3.zero,false) end)
             return closestDistance<=7
         end
@@ -2103,7 +2127,7 @@ local function moveGroundToCandy(sweet,hum,root,tokenId)
             if nearest and nearest.obj~=sweet
                 and nearest.d+5<distance and nearest.d<distance*.78 then
                 hum:Move(Vector3.zero,false)
-                riskCandy.status="RISCO ANDANDO • outro coletavel mais perto; trocando..."
+                riskCandy.status="SEGURO ANDANDO • outro coletavel mais perto; trocando..."
                 return false
             end
         end
@@ -2117,155 +2141,19 @@ local function moveGroundToCandy(sweet,hum,root,tokenId)
         end
         if now-started>timeLimit then
             hum:Move(Vector3.zero,false)
-            riskCandy.status="RISCO ANDANDO • tempo da rota esgotado; proximo coletavel..."
+            riskCandy.status="SEGURO ANDANDO • tempo da rota esgotado; proximo coletavel..."
             return false
         end
         riskCandy.status=string.format(
-            "RISCO ANDANDO • proximo doce/moeda: %d studs • %d studs/s • %d/50",
-            math.floor(distance),groundMovementSpeed(),math.min(riskCandy.roundCollected,50))
+            "SEGURO ANDANDO • proximo doce/moeda: %d studs • %d studs/s • %d coletados",
+            math.floor(distance),groundMovementSpeed(),riskCandy.roundCollected)
         task.wait(.07)
     end
     pcall(function() hum:Move(Vector3.zero,false) end)
     return false
 end
 
--- META 50 DOCES / MURDERER: passa a perseguir jogadores vivos como o farm.
--- A movimentacao usa a mesma sustentacao dos dois modos RISCO; nao usa TP.
--- Os ataques sao tentativas com a Knife que o Murderer possui no inventario.
--- Apenas o servidor do jogo pode validar dano, eliminacao e contagem de doces.
-local function nextHuntPlayer(root)
-    local nearest,lowest=nil,math.huge
-    for _,other in ipairs(Players:GetPlayers()) do
-        if other~=player and not riskCandy.huntTried[other] and isAlive(other) then
-            local otherRoot=other.Character and other.Character:FindFirstChild("HumanoidRootPart")
-            if otherRoot then
-                local d=(otherRoot.Position-root.Position).Magnitude
-                if d<lowest then nearest,lowest=other,d end
-            end
-        end
-    end
-    return nearest
-end
-
-local function huntKnife()
-    local char,hum=getChar()
-    if not(char and hum and hum.Health>0) then return nil end
-    local knife=currentTool("Knife")
-    if knife and knife:IsA("Tool") then
-        if knife.Parent~=char then
-            local ok=pcall(function()hum:EquipTool(knife)end)
-            if not ok then return nil end
-        end
-        return knife
-    end
-    return nil
-end
-
--- Visita UM jogador por vez. Desiste temporariamente se nao alcancar em tempo
--- razoavel, em vez de ficar travado no mesmo alvo durante toda a rodada.
-local function chaseHuntPlayer(other,hum,root,id)
-    local hold=ensureRiskHover(hum,root)
-    if not hold then return false end
-    local started=os.clock()
-    local progressAt=started
-    local lastPos=root.Position
-    local lastHit=0
-    local attempts=0
-    while running and riskCandy.enabled and riskCandy.token==id
-        and hum.Parent and root.Parent and hum.Health>0
-        and player:GetAttribute("Alive")~=false and state.role=="Murderer"
-        and riskCandy.roundCollected>=50 and farmMap()==riskCandy.roundMap
-        and os.clock()-started<14 do
-        if not isAlive(other) then return true end
-        local theirRoot=other.Character and other.Character:FindFirstChild("HumanoidRootPart")
-        if not theirRoot then return false end
-        local knife=huntKnife()
-        if not knife then
-            riskCandy.status="Murderer: aguardando receber a Knife..."
-            hold.Position=root.Position
-            task.wait(.3)
-        else
-            local toward=theirRoot.Position-root.Position
-            local horizontal=Vector3.new(toward.X,0,toward.Z)
-            local distance=toward.Magnitude
-            -- Avanca e ajusta a altura do personagem continuamente, igual ao farm.
-            -- Para o modo ANDANDO, permanece proximo da altura do outro jogador.
-            local goal=theirRoot.Position+Vector3.new(0,riskCandy.mode=="ground" and 1 or 2,0)
-            hold.Position=goal
-            hold.MaxVelocity=riskCandy.mode=="ground" and math.clamp(groundMovementSpeed(),20,75)
-                or math.clamp(airMovementSpeed(),20,35)
-            if riskCandy.flyOrientation and horizontal.Magnitude>.1 then
-                riskCandy.flyOrientation.CFrame=CFrame.lookAt(Vector3.zero,horizontal.Unit)
-            end
-            if riskCandy.mode=="ground" then
-                hum:Move(horizontal.Magnitude>.3 and horizontal.Unit or Vector3.zero,false)
-            end
-            riskCandy.status=string.format("MURDERER 50/50 • indo ate %s • %d studs",other.DisplayName,math.floor(distance))
-            if distance<=6 and os.clock()-lastHit>=math.max(.35,state.attackDelay) then
-                lastHit=os.clock()
-                attempts+=1
-                riskCandy.huntAttacks+=1
-                -- Usa a ferramenta equipada; algumas versoes do jogo nao aceitam
-                -- ataques disparados pelo cliente, portanto nao confirma abates.
-                pcall(function()knife:Activate()end)
-                local stab=knife:FindFirstChild("Stab",true)
-                if stab and stab:IsA("RemoteEvent") then
-                    pcall(function()stab:FireServer("Down")end)
-                end
-            end
-            if (root.Position-lastPos).Magnitude>=.8 then
-                lastPos=root.Position
-                progressAt=os.clock()
-            elseif os.clock()-progressAt>=5 then
-                riskCandy.status="MURDERER: caminho travado; proximo jogador..."
-                return false
-            end
-            if attempts>=12 then return not isAlive(other) end
-            task.wait(.08)
-        end
-    end
-    return not isAlive(other)
-end
-
-local function runMurderHunt(hum,root,id)
-    -- Suprime a janela automatica de 2min/10s enquanto a rota de 50 doces atua,
-    -- para que dois sistemas nao comandem movimento/ataque simultaneamente.
-    murderClock.autoUntil=nil
-    murderClock.used=true
-    -- Sem a faca equipada, espera sem marcar jogadores como ja visitados.
-    if not huntKnife() then
-        restoreRiskFlight()
-        riskCandy.status="MURDERER 50/50 • esperando a Knife no inventario..."
-        task.wait(.5)
-        return
-    end
-    riskCandy.collectingActive=false
-    riskCandy.noCollectionSince=nil
-    local other=nextHuntPlayer(root)
-    if not other then
-        restoreRiskFlight()
-        riskCandy.huntTargetName=""
-        riskCandy.status="MURDERER 50/50 • sem outros jogadores vivos para visitar."
-        task.wait(.6)
-        return
-    end
-    riskCandy.huntTargetName=other.DisplayName
-    local eliminated=chaseHuntPlayer(other,hum,root,id)
-    if riskCandy.enabled and riskCandy.token==id and state.role=="Murderer" then
-        riskCandy.huntTried[other]=true
-        if eliminated then
-            riskCandy.huntTargets+=1
-            riskCandy.status="Eliminacao detectada! Indo ao proximo jogador..."
-        else
-            riskCandy.status="Ataque nao confirmado em "..other.DisplayName..". Indo ao proximo..."
-        end
-    end
-    local _,validHum=getChar()
-    if validHum and riskCandy.mode=="ground" then
-        pcall(function()validHum:Move(Vector3.zero,false)end)
-    end
-end
-
+-- O Auto Farm nao muda para perseguir jogadores ao atingir qualquer quantidade.
 local function stopRiskCandy(completed)
     if v2.afkRiskSet then v2.afkRiskSet(false,false) end
     if v2.afkRiskHide then v2.afkRiskHide() end
@@ -2289,8 +2177,8 @@ local function stopRiskCandy(completed)
     riskCandy.huntTried={}
     clearMurderClock()
     restoreRiskFlight()
-    riskCandy.finished=completed==true
-    riskCandy.status=completed and "META 50/50! Coleta encerrada automaticamente." or "Desligado"
+    riskCandy.finished=false
+    riskCandy.status="Desligado"
     riskCandy.nearby=0
     candyCache.expire=0
 end
@@ -2331,20 +2219,6 @@ local function riskCandyLoop(id)
             riskCandy.nearby=0
             riskCandy.status="Aguardando inicio de rodada (CoinContainer)..."
             task.wait(.6)
-        elseif riskCandy.mode=="ground" and riskCandy.roundCollected>=50 then
-            stopRiskCandy(true)
-            if setGroundFarmToggle then setGroundFarmToggle(false,false) end
-            notify(" META 50/50! RISCO ANDANDO desligado automaticamente.")
-            break
-        elseif riskCandy.mode=="afk" and riskCandy.roundCollected>=50 then
-            restoreRiskFlight()
-            riskCandy.collectingActive=false
-            riskCandy.status="AFK: meta 50/50 detectada; aguardando proxima rodada..."
-            task.wait(.5)
-        elseif riskCandy.roundCollected>=50 and state.role=="Murderer" then
-            -- Ambos os RISCOS: com 50 doces o Murderer para de coletar e
-            -- percorre os demais jogadores, tentando usar a Knife equipada.
-            runMurderHunt(hum,root,id)
         elseif timedAuraOn() then
             -- Kill Aura temporário não disputa controle do personagem com o farm.
             restoreRiskFlight()
@@ -2366,7 +2240,7 @@ local function riskCandyLoop(id)
                 elseif riskCandy.flyPosition and riskCandy.flyRoot==root then
                     riskCandy.flyPosition.Position=root.Position
                 end
-                riskCandy.status="RISCO V2: suspenso, aguardando coletaveis..."
+                riskCandy.status="SEGURO V2: suspenso, aguardando coletaveis..."
                 task.wait(.5)
             else
                 -- Inicia contador apenas quando existe um doce alvo para coletar.
@@ -2410,7 +2284,7 @@ local function riskCandyLoop(id)
                     riskCandy.status="Proximo ao doce; aguardando coleta pelo jogo..."
                     local deadline=os.clock()+(riskCandy.mode=="ground" and .65 or 1.5)
                     while running and riskCandy.enabled and riskCandy.token==id and os.clock()<deadline do
-                        if not sweet.Parent or not candyValid(sweet) then break end
+                        if not sweet.Parent or not coinAvailable(sweet) then break end
                         task.wait(.08)
                     end
                     local collected=(not sweet.Parent) or (sweet.Parent~=beforeParent) or
@@ -2420,15 +2294,9 @@ local function riskCandyLoop(id)
                         riskCandy.collected+=1
                         riskCandy.roundCollected+=1
                         registerFarmCollection()
-                        riskCandy.status=string.format("Coleta detectada! Progresso da rodada: %d/50 doces",math.min(riskCandy.roundCollected,50))
+                        riskCandy.status=string.format("Coleta detectada! Progresso da rodada: %d doces",riskCandy.roundCollected)
                     else
                         riskCandy.status="Coleta nao confirmada; buscando proximo doce..."
-                    end
-                    if collected and riskCandy.mode=="ground" and riskCandy.roundCollected>=50 then
-                        stopRiskCandy(true)
-                        if setGroundFarmToggle then setGroundFarmToggle(false,false) end
-                        notify(" 50/50 detectados! RISCO ANDANDO parou.")
-                        break
                     end
                     if collected then v2.clearFailure(sweet) end
                     riskCandy.blocked[sweet]=os.clock()+(collected and .7 or v2.failedCooldown(sweet,2.5))
@@ -2467,21 +2335,23 @@ local function startRiskCandy()
     riskCandy.status="Aguardando mapa/rodada e doces para iniciar..."
     local id=riskCandy.token
     task.spawn(function()
-        local ok,err=pcall(riskCandyLoop,id)
-        if not ok then
-            warn("[FIRE MM2 RISCO DOCES] "..tostring(err))
-            if riskCandy.token==id then
-                stopRiskCandy()
-                notify("Erro no farm de doces; veja Output/F9")
-                if setRiskFarmToggle then setRiskFarmToggle(false,false) end
-                if setGroundFarmToggle then setGroundFarmToggle(false,false) end
-            end
+        -- Recupera falhas transitórias sem alterar o estado ON/OFF do farm.
+        while running and riskCandy.enabled and riskCandy.token==id do
+            local ok,err=pcall(riskCandyLoop,id)
+            if ok then break end
+            warn("[INFINITY X Auto Farm Doces - recuperacao] "..tostring(err))
+            if not running or not riskCandy.enabled or riskCandy.token~=id then break end
+            pcall(restoreRiskFlight)
+            riskCandy.collectingActive=false
+            riskCandy.status="Erro temporario; recuperando automaticamente..."
+            notify("Auto Farm encontrou um erro temporario. Tentando continuar...")
+            task.wait(1.25)
         end
     end)
 end
-uiSection(farmPage,"☢️ AUTO FARM RISCO — DOCES (AIR 35 / ANDANDO BETA 75)")
+uiSection(farmPage,"☢️ AUTO FARM SEGURO — DOCES (AIR 35 / ANDANDO BETA 75)")
 uiNote(farmPage," AIR WALK 3D: normal de 20 a 35 studs/s. Ative o BETA para fixar 35 studs/s, inclusive em pisos acima e abaixo.")
-local _,riskToggleSetter=uiToggle(farmPage,"☢️ Auto Farm RISCO Doces ON/OFF",false,function(on)
+local _,riskToggleSetter=uiToggle(farmPage,"☢️ Auto Farm SEGURO Doces ON/OFF",false,function(on)
     if on then
         if not state.scriptEnabled then notify("Ative o script em SETTINGS");setRiskFarmToggle(false,false);return end
         setCoinFarmToggle(false,true)
@@ -2494,7 +2364,7 @@ local _,riskToggleSetter=uiToggle(farmPage,"☢️ Auto Farm RISCO Doces ON/OFF"
     end
 end)
 setRiskFarmToggle=riskToggleSetter
-uiSlider(farmPage,"☁️ Velocidade RISCO AIR WALK (studs/s)",20,35,math.clamp(tonumber(v2.get("riskAirSpeed",30)) or 30,20,35),1,function(v)
+uiSlider(farmPage,"☁️ Velocidade SEGURO AIR WALK (studs/s)",20,35,math.clamp(tonumber(v2.get("riskAirSpeed",30)) or 30,20,35),1,function(v)
     v2.set("riskAirSpeed",v)
     riskCandy.speed=math.clamp(v,20,35)
     if riskCandy.enabled and riskCandy.mode=="air" and riskCandy.flyPosition and riskCandy.flyPosition.Parent then
@@ -2509,9 +2379,9 @@ uiToggle(farmPage," AIR WALK CONTROLE BETA (35)",false,function(on)
     end
     notify(on and "AIR WALK BETA: 35 studs/s " or "AIR WALK normal: 20–35 studs/s")
 end)
-uiSection(farmPage,"🚶 RISCO — CAMINHADA SUSPENSA (BETA 75)")
-uiNote(farmPage,"🚶 NOVO: vai direto para o doce/moeda mais perto, troca de alvo se achar outro mais perto e segue até 50/50 coletas detectadas. Aí DESLIGA sozinho. Normal: 20–45, BETA: 75; velocidade alta pode causar kick.")
-local _,groundToggleSetter=uiToggle(farmPage,"🚶 Auto Farm RISCO Andando no Ar ON/OFF",false,function(on)
+uiSection(farmPage,"🚶 SEGURO — CAMINHADA SUSPENSA (BETA 75)")
+uiNote(farmPage,"🚶 NOVO: vai direto para o doce/moeda mais perto e continua procurando enquanto estiver ON. So desliga pelo botao OFF. Normal: 20–45, BETA: 75; velocidade alta pode causar kick.")
+local _,groundToggleSetter=uiToggle(farmPage,"🚶 Auto Farm SEGURO Andando no Ar ON/OFF",false,function(on)
     if on then
         if not state.scriptEnabled then notify("Ative o script em SETTINGS");setGroundFarmToggle(false,false);return end
         setCoinFarmToggle(false,true)
@@ -2524,7 +2394,7 @@ local _,groundToggleSetter=uiToggle(farmPage,"🚶 Auto Farm RISCO Andando no Ar
     end
 end)
 setGroundFarmToggle=groundToggleSetter
-uiSlider(farmPage,"🚶 Velocidade RISCO ANDANDO (studs/s)",20,45,math.clamp(tonumber(v2.get("riskGroundSpeed",30)) or 30,20,45),1,function(v)
+uiSlider(farmPage,"🚶 Velocidade SEGURO ANDANDO (studs/s)",20,45,math.clamp(tonumber(v2.get("riskGroundSpeed",30)) or 30,20,45),1,function(v)
     v2.set("riskGroundSpeed",v)
     riskCandy.groundSpeed=math.clamp(v,20,45)
     if riskCandy.enabled and riskCandy.mode=="ground" then
@@ -2545,17 +2415,18 @@ uiToggle(farmPage," ANDANDO CONTROLE BETA (75)",false,function(on)
     end
     notify(on and "ANDANDO BETA: 75 studs/s " or "ANDANDO normal: 20–45 studs/s")
 end)
-uiNote(farmPage,"ANDANDO: procura doces/moedas do mapa todo e para automaticamente em 50/50. AIR WALK mantém o funcionamento anterior. O servidor decide se a coleta aconteceu.")
-uiNote(farmPage,"🫥 NoClip acompanha o RISCO; desligar restaura a colisão. AIR WALK até 35; ANDANDO normal até 45 e BETA 75 studs/s.")
+uiNote(farmPage,"ANDANDO e AIR WALK procuram doces/moedas continuamente enquanto estiverem ON. Desligue manualmente no botao OFF. O servidor decide se a coleta aconteceu.")
+uiNote(farmPage,"🫥 NoClip acompanha o SEGURO; desligar restaura a colisão. AIR WALK até 35; ANDANDO normal até 45 e BETA 75 studs/s.")
 
-local riskCandyTimer=uiNote(farmPage,"🍬 META: 0/50 • ANDANDO: para ao chegar em 50",86)
+local riskCandyTimer=uiNote(farmPage,"🍬 COLETAS: 0 • AUTO FARM: continua ate desligar",86)
 
-uiSlider(farmPage,"RISCO • Alcance de busca (studs)",50,500,350,25,function(v)
+uiSlider(farmPage,"SEGURO • Alcance de busca (studs)",50,500,350,25,function(v)
     riskCandy.radius=v
 end)
 local riskCandyStatus=uiNote(farmPage,"☢️ STATUS: Desligado",74)
 local riskCandyStats=uiNote(farmPage,"DOCES PERTO: 0 • COLETAS: 0 • META: 0/50 • ALVOS: 0",96)
-local smartFarmStatus=uiNote(farmPage,"🧠 ROTA: Aguardando alvos")
+local smartFarmStatus=uiNote(farmPage,"🧠 SMART TARGET: Aguardando alvos")
+local mapDetectorStatus=uiNote(farmPage,"🗺️ MAP DETECTOR: procurando mapa ativo...")
 uiButton(farmPage,"Zerar contador de doces",function()
     riskCandy.collected=0
     riskCandy.attempts=0
@@ -2571,9 +2442,9 @@ uiButton(farmPage,"Zerar contador de doces",function()
     riskCandy.noCollectionSince=riskCandy.collectingActive and os.clock() or nil
     notify("Contador de doces zerado")
 end)
-uiNote(farmPage," ANDANDO: vai ao coletável mais perto até 50/50 e para. AIR WALK: 20–35; ANDANDO normal: 20–45, BETA: 75. Contagem por sinal visual do objeto, não saldo confirmado pelo servidor.")
+uiNote(farmPage," ANDANDO e AIR WALK: vai ao coletavel mais perto e continua ate voce desligar. AIR WALK: 20–35; ANDANDO normal: 20–45, BETA: 75. Contagem por sinal visual do objeto, nao saldo confirmado pelo servidor.")
 
--- V13 • RISCO AFK VOO: utiliza o mesmo caminho 3D do farm de doces existente.
+-- V13 • SEGURO AFK VOO: utiliza o mesmo caminho 3D do farm de doces existente.
 -- AFK significa overlay visual; nao garante que o Roblox ignore inatividade.
 -- O botão DESLIGAR AFK desativa tanto a tela quanto o farm.
 do
@@ -2617,7 +2488,7 @@ do
         },backdrop)
         make("UISizeConstraint",{MinSize=Vector2.new(235,230),MaxSize=Vector2.new(430,264)},center)
         corner(center,18)
-        stroke(center,Color3.fromRGB(230,67,79),2)
+        stroke(center,Color3.fromRGB(190,70,255),2)
         make("UIGradient",{Rotation=90,Color=ColorSequence.new({
             ColorSequenceKeypoint.new(0,Color3.fromRGB(36,36,44)),
             ColorSequenceKeypoint.new(1,Color3.fromRGB(15,15,20))
@@ -2626,14 +2497,14 @@ do
         iconText.Size=UDim2.new(1,-12,0,54);iconText.Position=UDim2.fromOffset(6,12);iconText.ZIndex=8
         local heading=label(center,"MODO AFK",25,Color3.fromRGB(243,212,255),true,Enum.TextXAlignment.Center)
         heading.Size=UDim2.new(1,-12,0,42);heading.Position=UDim2.fromOffset(6,66);heading.ZIndex=8
-        afkUI.status=label(center,"🍬 RISCO VOANDO • BUSCANDO DOCES",12,Color3.fromRGB(235,235,242),true,Enum.TextXAlignment.Center)
+        afkUI.status=label(center,"🍬 SEGURO VOANDO • BUSCANDO DOCES",12,Color3.fromRGB(235,235,242),true,Enum.TextXAlignment.Center)
         afkUI.status.Size=UDim2.new(1,-20,0,37);afkUI.status.Position=UDim2.fromOffset(10,111);afkUI.status.ZIndex=8
         afkUI.speedText=label(center,"VELOCIDADE: 25 STUDS/S",12,Color3.fromRGB(173,173,185),true,Enum.TextXAlignment.Center)
         afkUI.speedText.Size=UDim2.new(1,-20,0,25);afkUI.speedText.Position=UDim2.fromOffset(10,148);afkUI.speedText.ZIndex=8
-        local exit=button(center,"DESLIGAR AFK  ✕",Color3.fromRGB(97,38,47),17)
+        local exit=button(center,"DESLIGAR AFK  ✕",Color3.fromRGB(83,34,125),17)
         exit.Name="DesligarAFK"
         exit.Size=UDim2.new(1,-36,0,48);exit.Position=UDim2.new(0,18,1,-65);exit.ZIndex=10
-        stroke(exit,Color3.fromRGB(230,67,79),1.5)
+        stroke(exit,Color3.fromRGB(190,70,255),1.5)
         listen(exit.MouseButton1Click,function()
             if v2.afkRiskSet then v2.afkRiskSet(false,true) end
             if v2.afkRiskHide then v2.afkRiskHide() end
@@ -2669,9 +2540,9 @@ do
         afkUI.gui=nil
     end
 
-    uiSection(farmPage," AUTO FARM RISCO — VOO AFK (20–30)")
+    uiSection(farmPage," AUTO FARM SEGURO — VOO AFK (20–30)")
     uiNote(farmPage," NOVO: voa ate os doces a 20-30 studs/s. Enquanto estiver ativo, cobre a tela com fundo PRETO e estrelas ROXAS. Use DESLIGAR AFK para voltar ao jogo. A coleta precisa ser confirmada pelo servidor.",83)
-    local _,toggleAFK=uiToggle(farmPage," Auto Farm RISCO VOANDO + AFK",false,function(on)
+    local _,toggleAFK=uiToggle(farmPage," Auto Farm SEGURO VOANDO + AFK",false,function(on)
         if on then
             if not state.scriptEnabled then
                 notify("Ative as funcoes do script em SETTINGS")
@@ -2713,7 +2584,7 @@ do
     uiNote(farmPage,"A tela preta e apenas um modo de visualizacao, nao evita desconexao por inatividade. Use o botao DESLIGAR AFK ou Shift direito no PC.",69)
 end -- Controlador AFK independente para nao exceder locais do script principal.
 
-uiNote(murder,"🍬 RISCO ANDANDO: ao detectar 50/50 coletas, DESLIGA sem perseguir jogadores nem reiniciar o personagem. AIR WALK mantém as opções anteriores de Murderer. O servidor valida tudo.")
+uiNote(murder,"🍬 AUTO FARM: coleta continuamente enquanto estiver ON. Nao desliga por meta de 50. O servidor valida tudo.")
 
 uiSection(character,"PERSONAGEM • MOVIMENTO")
 uiSlider(character,"Velocidade (WalkSpeed)",0,200,16,1,function(v)state.speed=v;updateCharacter()end)
@@ -3629,10 +3500,10 @@ uiDrop(settings,"Cor da marcação",{"Vermelho","Ciano","Verde","Amarelo"},"Verm
     state.hitboxColor=colors[v];updateHitboxVisuals()
 end)
 uiSection(settings,"PERSONAGEM E CONTROLES")
-uiToggle(settings,"Anti-AFK",false,function(v)state.antiAFK=v end)
+uiToggle(settings,"Anti-AFK",true,function(v)state.antiAFK=v end)
 -- NoClip manual funciona independentemente dos farms.
--- Durante qualquer modo RISCO, o NoClip e ativado automaticamente.
--- Ao desligar o RISCO, o modo automatico acaba sem alterar a escolha manual.
+-- Durante qualquer modo SEGURO, o NoClip e ativado automaticamente.
+-- Ao desligar o SEGURO, o modo automatico acaba sem alterar a escolha manual.
 uiToggle(settings,"NoClip",false,function(v)state.noclip=v end)
 uiToggle(settings,"Ativar funções do script",true,function(v)
     state.scriptEnabled=v
@@ -3806,7 +3677,7 @@ do
         notify(saved and "Preferências salvas em FireBladeV2/settings.json" or
             "Preferências mantidas nesta sessão. Gravação local indisponível.")
     end)
-    uiNote(settings,"As configurações de visual/controles e velocidades RISCO podem ser salvas. Sem readfile/writefile, não persistem após fechar o jogo.")
+    uiNote(settings,"As configurações de visual/controles e velocidades SEGURO podem ser salvas. Sem readfile/writefile, não persistem após fechar o jogo.")
 end
 
 -- V8 • CENTRAL CRAFT: atalho de abas, diagnóstico leve e qualidade visual.
@@ -3872,7 +3743,7 @@ do
         elapsed+=dt
         if elapsed<.8 then return end
         elapsed=0
-        local mode=riskCandy.enabled and (riskCandy.mode=="ground" and "RISCO ANDANDO" or (riskCandy.mode=="afk" and "RISCO VOO AFK" or "RISCO AIR WALK"))
+        local mode=riskCandy.enabled and (riskCandy.mode=="ground" and "SEGURO ANDANDO" or (riskCandy.mode=="afk" and "SEGURO VOO AFK" or "SEGURO AIR WALK"))
             or (coinFarm.enabled and "MOEDAS" or "DESLIGADO")
         local speed=riskCandy.enabled and (riskCandy.mode=="ground" and groundMovementSpeed() or airMovementSpeed())
             or (coinFarm.enabled and coinFarm.speed or 0)
@@ -3895,7 +3766,7 @@ local function resizeMenu()
     local h=math.min(570,math.max(325,vp.Y-45))
     window.Size=UDim2.fromOffset(w,h)
     local small=w<510
-    local sidebarW=small and 108 or 144
+    local sidebarW=small and 108 or 158
     local navLayout=side:FindFirstChildOfClass("UIListLayout")
     if small then
         -- No celular as abas passam para uma barra horizontal rolavel.
@@ -3926,7 +3797,7 @@ local function resizeMenu()
             page.ZIndex=5
         end
     end
-    htitle.TextSize=w<430 and 15 or 20
+    htitle.TextSize=w<430 and 15 or 21
     hsubtitle.TextSize=w<430 and 9 or 10
 end
 resizeMenu()
@@ -3938,7 +3809,7 @@ listen(RunService.Heartbeat,function()
         resizeMenu()
     end
 end)
-choosePage("main")
+choosePage("dashboard")
 
 -- EXECUCAO LEVE: atualiza indicacoes periodicamente, sem bloquear abertura.
 local lastShoot=0
@@ -3954,14 +3825,28 @@ local collisionState={}
 listen(RunService.Stepped,function()
     if not running then return end
     local char=player.Character
-    -- Os dois modos RISCO compartilham riskCandy.enabled.
-    -- Isso inclui AIR WALK e CAMINHADA SUSPENSA, mas nao o farm de moedas.
-    local enableNoclip = state.scriptEnabled and (state.noclip or riskCandy.enabled)
+    -- NoClip manual, SEGURO e Auto Farm Andando.
+    -- No farm andando, preserva as partes inferiores que ajudam o Humanoid
+    -- a reconhecer o chao; o NoClip atua apenas no tronco, cabeca e bracos.
+    local coinWalkNoclip = coinFarm and coinFarm.enabled and coinFarm.mode=="walkfast"
+    local enableNoclip = state.scriptEnabled and (state.noclip or riskCandy.enabled or coinWalkNoclip)
     if enableNoclip and char then
         for _,part in ipairs(char:GetDescendants())do
             if part:IsA("BasePart") then
-                if collisionState[part]==nil then collisionState[part]=part.CanCollide end
-                part.CanCollide=false
+                local name=part.Name:lower()
+                local isGroundSupport = name=="humanoidrootpart"
+                    or name:find("foot",1,true)~=nil
+                    or name:find("lowerleg",1,true)~=nil
+                local shouldNoClip = not (coinWalkNoclip and isGroundSupport)
+                if shouldNoClip then
+                    if collisionState[part]==nil then collisionState[part]=part.CanCollide end
+                    part.CanCollide=false
+                elseif collisionState[part]~=nil then
+                    -- Se o modo mudou, devolve imediatamente a colisao original
+                    -- das partes inferiores, sem mexer no piso do mapa.
+                    part.CanCollide=collisionState[part]
+                    collisionState[part]=nil
+                end
             end
         end
     else
@@ -4177,23 +4062,9 @@ listen(RunService.Heartbeat,function(dt)
             roleRefreshBusy=false
         end)
     end
-    -- Meta: 50 doces confirmados por personagem/rodada, nunca apenas tentativas.
-    -- Um reset por meta atingida. Murderer e cargo desconhecido não reiniciam.
+    -- O Auto Farm continua ativo sem limite de coletas; so para pelo botao OFF.
     local now=os.clock()
     local activeMap=farmMap()
-    local _,riskHum=getChar()
-    local alive=player:GetAttribute("Alive")~=false and riskHum and riskHum.Health>0
-    if riskCandy.enabled and riskCandy.mode~="ground" and state.scriptEnabled and activeMap and alive and
-        riskCandy.roundMap==activeMap and riskCandy.roundHumanoid==riskHum and
-        riskCandy.roundCollected>=50 and not riskCandy.resetInProgress and
-        state.role~="Murderer" and state.role~="Desconhecido" then
-        riskCandy.resetInProgress=true
-        riskCandy.roundResets+=1
-        riskCandy.collectingActive=false
-        riskCandy.status="Meta de 50 doces atingida! Reiniciando personagem..."
-        restoreRiskFlight()
-        pcall(function()riskHum.Health=0 end)
-    end
     -- Timer de Murderer: dispara uma unica janela de 10s em cada rodada detectada.
     if not riskCandy.enabled or riskCandy.mode=="ground" or not state.scriptEnabled or not activeMap or not alive or
        state.role~="Murderer" then
@@ -4214,7 +4085,7 @@ listen(RunService.Heartbeat,function(dt)
         end
         if murderClock.autoUntil and now>=murderClock.autoUntil then
             murderClock.autoUntil=nil
-            riskCandy.status="Kill Aura automatico desligado. Retomando farm RISCO..."
+            riskCandy.status="Kill Aura automatico desligado. Retomando farm SEGURO..."
         end
     end
     roleText.Text="Cargo: "..state.role.."  •  Sistema: "..(state.scriptEnabled and "ON" or "OFF")
@@ -4223,29 +4094,20 @@ listen(RunService.Heartbeat,function(dt)
     coinFarmStatus.Text="STATUS: "..coinFarm.status
     coinFarmStats.Text=string.format("MOEDAS: %d   •   POR HORA: %d   •   TEMPO: %02d:%02d",coinFarm.collected,perHour,math.floor(secs/60),secs%60)
     riskCandyStatus.Text="☢️ STATUS: "..riskCandy.status
-    riskCandyStats.Text=string.format("DOCES: %d • COLETAS: %d • META: %d/50 • TENTATIVAS: %d • SUBIDAS: %d • DESCIDAS: %d • ROTAS: %d • RESETS: %d",riskCandy.nearby,riskCandy.collected,math.min(riskCandy.roundCollected,50),riskCandy.attempts,riskCandy.jumps,riskCandy.descents,riskCandy.unstuckTeleports,riskCandy.roundResets)
-    local collectMsg=string.format("%d/50 nesta rodada",math.min(riskCandy.roundCollected,50))
-    if riskCandy.finished then
-        collectMsg="50/50 • CONCLUIDO! Farm parado"
-    elseif riskCandy.resetInProgress then
-        collectMsg="meta 50/50 • aguardando reaparecer"
-    elseif riskCandy.roundCollected>=50 and state.role=="Murderer" then
-        collectMsg="50/50 • perseguindo jogadores"
-    elseif not riskCandy.enabled then
-        collectMsg="desligado"
-    end
+    riskCandyStats.Text=string.format("DOCES: %d • COLETAS NA RODADA: %d • TENTATIVAS: %d • SUBIDAS: %d • DESCIDAS: %d • ROTAS: %d",riskCandy.nearby,riskCandy.collected,riskCandy.attempts,riskCandy.jumps,riskCandy.descents,riskCandy.unstuckTeleports)
+    local collectMsg=string.format("%d coletados nesta rodada",riskCandy.roundCollected)
+    if not riskCandy.enabled then collectMsg="desligado" end
     local auraMsg="inativo"
     if timedAuraOn() then
         auraMsg="ATIVO • termina em "..math.max(0,math.ceil(murderClock.autoUntil-now)).."s"
     elseif riskCandy.enabled and state.role=="Murderer" and murderClock.began then
         auraMsg=murderClock.used and "concluido nesta rodada" or ("ativa em "..math.max(0,math.ceil(120-(now-murderClock.began))).."s")
     end
-    local hunterMsg=(not riskCandy.finished and riskCandy.roundCollected>=50 and state.role=="Murderer")
-        and string.format("alvo: %s • eliminacoes detectadas: %d • ataques tentados: %d",riskCandy.huntTargetName~="" and riskCandy.huntTargetName or "procurando",riskCandy.huntTargets,riskCandy.huntAttacks)
-        or ("Kill Aura: "..auraMsg)
-    if riskCandy.finished then hunterMsg="Auto Farm ANDANDO encerrado automaticamente" end
-    riskCandyTimer.Text="🍬 META RISCO: "..collectMsg.." • "..hunterMsg
-    smartFarmStatus.Text="🧠 ROTA: "..smartFarm.decision
+    local hunterMsg="Kill Aura: "..auraMsg
+    riskCandyTimer.Text="🍬 META SEGURO: "..collectMsg.." • "..hunterMsg
+    smartFarmStatus.Text="🧠 SMART TARGET: "..smartFarm.decision
+    local detectedMap=farmMap()
+    mapDetectorStatus.Text=detectedMap and ("🗺️ MAP DETECTOR: "..detectedMap.Name) or "🗺️ MAP DETECTOR: aguardando mapa com CoinContainer"
     gunESPUpdate();updateGunAlerts();updateHitboxVisuals()
     if not state.scriptEnabled then return end
     if state.autoGrab and not stealthGun.enabled and not riskCandy.enabled and not coinFarm.enabled and os.clock()-lastGrab>1.5 then
@@ -4310,7 +4172,7 @@ listen(RunService.Heartbeat,function()
     if riskCandy.enabled then
         local v=riskCandy.mode=="ground" and groundMovementSpeed() or airMovementSpeed()
         local mode=riskCandy.mode=="ground" and "ANDANDO" or (riskCandy.mode=="afk" and "VOO AFK" or "AIR WALK")
-        fireHUDText.Text=string.format(" RISCO %s • %d studs/s\n🍬 %s",mode,v,riskCandy.status)
+        fireHUDText.Text=string.format(" SEGURO %s • %d studs/s\n🍬 %s",mode,v,riskCandy.status)
         fireHUD.Visible=true
     elseif coinFarm.enabled then
         fireHUDText.Text=string.format(" MOEDAS • %s\n🪙 %s",coinFarm.mode=="tp" and "TP RÁPIDO" or (tostring(coinFarm.speed).." studs/s"),coinFarm.status)
@@ -4351,19 +4213,19 @@ local function cleanup()
 end
 _G.FireBladeMM2Cleanup=cleanup
 
-local bubble=button(gui,"B",palette.surface,23)
+local bubble=button(gui,"✦",palette.surface,25)
 bubble.Name="OpenButton"
-bubble.Position=UDim2.new(1,-69,.5,-27)
-bubble.Size=UDim2.fromOffset(53,53)
-bubble.Visible=false
-stroke(bubble,palette.sky,2)
+bubble.Position=UDim2.new(1,-72,.5,-27)
+bubble.Size=UDim2.fromOffset(56,56)
+bubble.Visible=true
+stroke(bubble,Color3.fromRGB(190,125,255),2)
 
 local function show(showWindow)
     window.Visible=showWindow
-    bubble.Visible=not showWindow
+    bubble.Visible=true
 end
 listen(close.MouseButton1Click,function() show(false) end)
-listen(bubble.MouseButton1Click,function() show(true) end)
+listen(bubble.MouseButton1Click,function() show(not window.Visible) end)
 listen(UIS.InputBegan,function(input,processed)
     if processed or UIS:GetFocusedTextBox() then return end
     if input.KeyCode==Enum.KeyCode.M and UIS:IsKeyDown(Enum.KeyCode.LeftControl) then
@@ -4585,7 +4447,7 @@ do
     end)
 
     local accents={
-        ["Vermelho"]=Color3.fromRGB(230,67,79),
+        ["Vermelho"]=Color3.fromRGB(190,70,255),
         ["Branco"]=Color3.fromRGB(235,235,242),
         ["Roxo"]=Color3.fromRGB(168,113,255),
         ["Azul"]=Color3.fromRGB(94,169,255),
@@ -4757,7 +4619,7 @@ do
         local sum,low,high=0,math.huge,0
         for _,n in ipairs(samples) do sum+=n;low=math.min(low,n);high=math.max(high,n) end
         local average=math.floor(sum/#samples+.5)
-        local mode=coinFarm.enabled and (coinFarm.mode=="tp" and "TP RÁPIDO" or "NORMAL") or (riskCandy.enabled and "RISCO" or "OFF")
+        local mode=coinFarm.enabled and (coinFarm.mode=="tp" and "TP RÁPIDO" or "NORMAL") or (riskCandy.enabled and "SEGURO" or "OFF")
         if command.Visible and window.Visible then
             statusText.Text=string.format("FARM: %s\nFPS: %d | JOGADORES: %d\nSISTEMA: %s",mode,fps,#Players:GetPlayers(),state.scriptEnabled and "ON" or "OFF")
         end
@@ -4926,32 +4788,28 @@ task.spawn(function()
     local intro=make("Frame",{AnchorPoint=Vector2.new(.5,.5),Position=UDim2.fromScale(.5,.5),
         Size=UDim2.fromOffset(440,310),BackgroundColor3=Color3.fromRGB(10,10,10),
         BorderSizePixel=0,ZIndex=75},splash)
-    corner(intro,20);stroke(intro,Color3.fromRGB(255,30,30),1.5)
+    corner(intro,20);stroke(intro,Color3.fromRGB(190,70,255),1.5)
     make("UISizeConstraint",{MaxSize=Vector2.new(460,320),MinSize=Vector2.new(285,290)},intro)
     local logoBox=make("Frame",{AnchorPoint=Vector2.new(.5,0),Position=UDim2.new(.5,0,0,25),
-        Size=UDim2.fromOffset(54,54),BackgroundColor3=Color3.fromRGB(95,8,15),
+        Size=UDim2.fromOffset(54,54),BackgroundColor3=Color3.fromRGB(67,28,112),
         BorderSizePixel=0,ZIndex=77},intro)
     corner(logoBox,14)
     local logo=label(logoBox,"X",32,palette.white,true,Enum.TextXAlignment.Center)
     logo.Size=UDim2.fromScale(1,1);logo.ZIndex=78
     local title=label(intro,"",25,palette.white,true,Enum.TextXAlignment.Center)
     title.Position=UDim2.new(0,10,0,88);title.Size=UDim2.new(1,-20,0,38);title.ZIndex=78
-    local news=label(intro,
-        "NOVIDADES DA V23\\n• Farm Inteligente e coleta de moedas\\n• Modos RISCO: ar, andando e AFK\\n• Central de Comando, FPS e Camera Pro\\n• Reset automático a cada 40 coletas",
-        10,palette.muted,false,Enum.TextXAlignment.Center)
-    news.Position=UDim2.new(0,12,0,130);news.Size=UDim2.new(1,-24,0,60);news.ZIndex=78
     local status=label(intro,"INICIALIZANDO SISTEMA",11,palette.muted,true,Enum.TextXAlignment.Center)
-    status.Position=UDim2.new(0,10,0,194);status.Size=UDim2.new(1,-20,0,20);status.ZIndex=78
-    local track=make("Frame",{Position=UDim2.new(.12,0,0,222),Size=UDim2.new(.76,0,0,7),
-        BackgroundColor3=Color3.fromRGB(42,15,18),BorderSizePixel=0,ZIndex=78},intro)
+    status.Position=UDim2.new(0,10,0,145);status.Size=UDim2.new(1,-20,0,20);status.ZIndex=78
+    local track=make("Frame",{Position=UDim2.new(.12,0,0,175),Size=UDim2.new(.76,0,0,7),
+        BackgroundColor3=Color3.fromRGB(35,19,55),BorderSizePixel=0,ZIndex=78},intro)
     corner(track,4)
-    local fill=make("Frame",{Size=UDim2.fromScale(0,1),BackgroundColor3=Color3.fromRGB(255,30,30),
+    local fill=make("Frame",{Size=UDim2.fromScale(0,1),BackgroundColor3=Color3.fromRGB(190,70,255),
         BorderSizePixel=0,ZIndex=79},track)
     corner(fill,4)
     local percent=label(intro,"0%",12,palette.white,true,Enum.TextXAlignment.Center)
-    percent.Position=UDim2.new(0,10,0,235);percent.Size=UDim2.new(1,-20,0,22);percent.ZIndex=78
+    percent.Position=UDim2.new(0,10,0,188);percent.Size=UDim2.new(1,-20,0,22);percent.ZIndex=78
     local skip=button(intro,"PULAR",palette.raised,11)
-    skip.AnchorPoint=Vector2.new(.5,0);skip.Position=UDim2.new(.5,0,0,269)
+    skip.AnchorPoint=Vector2.new(.5,0);skip.Position=UDim2.new(.5,0,0,222)
     skip.Size=UDim2.fromOffset(95,24);skip.ZIndex=80
     local finished=false
     local function finish()
@@ -4965,7 +4823,7 @@ task.spawn(function()
             for i=1,18 do
                 local dot=make("Frame",{AnchorPoint=Vector2.new(.5,.5),
                     Position=UDim2.fromScale(.5,.5),Size=UDim2.fromOffset(math.random(3,6),math.random(3,6)),
-                    BackgroundColor3=Color3.fromRGB(255,math.random(15,55),math.random(15,35)),
+                    BackgroundColor3=Color3.fromRGB(190,math.random(90,145),255),
                     BorderSizePixel=0,ZIndex=90},splash)
                 corner(dot,10)
                 local dx=math.random(-260,260);local dy=math.random(-190,190)
@@ -4987,13 +4845,13 @@ task.spawn(function()
     end
     if not finished then
         local pulse=TweenService:Create(logoBox,TweenInfo.new(.65,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),
-            {BackgroundColor3=Color3.fromRGB(155,10,22),Rotation=8})
+            {BackgroundColor3=Color3.fromRGB(190,70,255),Rotation=8})
         pulse:Play()
         local start=os.clock()
         while running and splash.Parent and not finished do
             local t=math.clamp((os.clock()-start)/15,0,1)
             percent.Text=tostring(math.floor(t*100)).."%"
-            status.Text=t<1 and "APRESENTANDO AS NOVIDADES..." or "SISTEMA PRONTO"
+            status.Text=t<1 and "CARREGANDO SISTEMA..." or "SISTEMA PRONTO"
             fill.Size=UDim2.fromScale(t,1)
             if t>=1 then break end
             task.wait(.035)

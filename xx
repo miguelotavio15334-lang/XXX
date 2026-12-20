@@ -126,7 +126,7 @@ local function validateAccess()
     for index=1,#value do
         hash=(hash*33+string.byte(value,index))%4294967296
     end
-    if hash==2088293969 then
+    if hash==194224293 then
         accessGate:Destroy()
         window.Visible=true
     else

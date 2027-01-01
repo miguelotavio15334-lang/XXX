@@ -1,4 +1,4 @@
--- INFINITY X V26 | Professional Purple Neon UI; recursos preservados.
+-- YIN YANG ☯ | BLACK & WHITE EDITION • Interface em Português BR.
 -- LocalScript em StarterPlayerScripts para testes no Roblox Studio.
 
 local Players = game:GetService("Players")
@@ -10,23 +10,23 @@ if not player then return end
 
 -- Parent directly to PlayerGui so the GUI is visible in Roblox Studio.
 local parent = player:WaitForChild("PlayerGui")
-if type(_G.FireBladeMM2Cleanup)=="function" then pcall(_G.FireBladeMM2Cleanup) end
-local previous = parent:FindFirstChild("FireBladeMM2Menu")
+if type(_G.YinYangMM2Cleanup)=="function" then pcall(_G.YinYangMM2Cleanup) end
+local previous = parent:FindFirstChild("YinYangMM2Menu")
 if previous then previous:Destroy() end
 
--- Paleta profissional Purple Neon.
+-- Paleta profissional Yin Yang Black & White.
 local palette = {
-    bg = Color3.fromRGB(8,5,18),
-    surface = Color3.fromRGB(17,10,32),
-    raised = Color3.fromRGB(31,18,54),
-    border = Color3.fromRGB(115,48,190),
-    sky = Color3.fromRGB(205,145,255),
-    white = Color3.fromRGB(250,244,255),
-    muted = Color3.fromRGB(225,210,240),
-    danger = Color3.fromRGB(190,70,255),
-    good = Color3.fromRGB(105,45,155),
-    violet = Color3.fromRGB(145,70,255),
-    amber = Color3.fromRGB(230,170,255)
+    bg = Color3.fromRGB(5,5,7),
+    surface = Color3.fromRGB(13,13,16),
+    raised = Color3.fromRGB(25,25,29),
+    border = Color3.fromRGB(105,105,112),
+    sky = Color3.fromRGB(238,238,242),
+    white = Color3.fromRGB(250,250,252),
+    muted = Color3.fromRGB(175,175,182),
+    danger = Color3.fromRGB(210,210,216),
+    good = Color3.fromRGB(115,115,123),
+    violet = Color3.fromRGB(245,245,248),
+    amber = Color3.fromRGB(195,195,202)
 }
 
 
@@ -65,9 +65,9 @@ local function button(par, text, bg, size)
     return b
 end
 
-print("[INFINITY X] Carregando inventario...")
+print("[YIN YANG ☯] Carregando inventario...")
 local gui = make("ScreenGui", {
-    Name="FireBladeMM2Menu", ResetOnSpawn=false, IgnoreGuiInset=true,
+    Name="YinYangMM2Menu", ResetOnSpawn=false, IgnoreGuiInset=true,
     ZIndexBehavior=Enum.ZIndexBehavior.Sibling, DisplayOrder=100005
 },parent)
 
@@ -81,35 +81,35 @@ local mainStroke=stroke(window,palette.sky,2)
 make("UISizeConstraint",{MinSize=Vector2.new(300,360),MaxSize=Vector2.new(980,740)},window)
 make("UIGradient",{
     Color=ColorSequence.new({
-        ColorSequenceKeypoint.new(0,Color3.fromRGB(25,13,43)),
-        ColorSequenceKeypoint.new(.52,Color3.fromRGB(13,8,25)),
-        ColorSequenceKeypoint.new(1,Color3.fromRGB(7,5,15))
+        ColorSequenceKeypoint.new(0,Color3.fromRGB(28,28,32)),
+        ColorSequenceKeypoint.new(.52,Color3.fromRGB(13,13,16)),
+        ColorSequenceKeypoint.new(1,Color3.fromRGB(5,5,7))
     }),Rotation=55
 },window)
 
--- Acesso direto: menu sem tela de senha.
-window.Visible=true
+-- O menu começa fechado; o jogador abre pelo botão flutuante Yin Yang.
+window.Visible=false
 
 -- Detalhes discretos do painel, sem texturas de blocos.
 local minecraftDecor = {}
 for i=1,10 do
     local mark=make("Frame",{Name="PixelPedra",Position=UDim2.new(0,0,i/11,0),
-        Size=UDim2.new(1,0,0,1),BackgroundColor3=Color3.fromRGB(62,62,70),
+        Size=UDim2.new(1,0,0,1),BackgroundColor3=Color3.fromRGB(105,105,112),
         BackgroundTransparency=.92,BorderSizePixel=0,ZIndex=1},window)
     minecraftDecor[#minecraftDecor+1]=mark
 end
-local header=make("Frame",{Size=UDim2.new(1,0,0,78),BackgroundColor3=Color3.fromRGB(20,11,36),BorderSizePixel=0,Active=true},window)
+local header=make("Frame",{Size=UDim2.new(1,0,0,78),BackgroundColor3=Color3.fromRGB(18,18,21),BorderSizePixel=0,Active=true},window)
 local grassTop=make("Frame",{Name="TopAccent",Size=UDim2.new(1,0,0,3),
     BackgroundColor3=palette.danger,BorderSizePixel=0,ZIndex=2},header)
 local craftIcon=make("Frame",{Name="BrandIcon",Position=UDim2.fromOffset(15,22),
     Size=UDim2.fromOffset(32,32),BackgroundColor3=palette.raised,BorderSizePixel=0,ZIndex=4},header)
 corner(craftIcon,8)
 stroke(craftIcon,palette.danger,1)
-local brand=label(craftIcon,"✦",20,palette.white,true,Enum.TextXAlignment.Center)
+local brand=label(craftIcon,"☯",20,palette.white,true,Enum.TextXAlignment.Center)
 brand.Size=UDim2.fromScale(1,1);brand.ZIndex=5
-local htitle=label(header,"INFINITY X",19,palette.white,true)
+local htitle=label(header,"YIN YANG ☯",19,palette.white,true)
 htitle.Position=UDim2.fromOffset(58,10);htitle.Size=UDim2.new(1,-125,0,34)
-local hsubtitle=label(header,"PRO EDITION  •  PURPLE NEON  •  V26",11,palette.sky,true)
+local hsubtitle=label(header,"EDIÇÃO BR  •  BLACK & WHITE  •  YIN YANG",11,palette.sky,true)
 hsubtitle.Position=UDim2.fromOffset(59,46);hsubtitle.Size=UDim2.new(1,-115,0,18)
 local close=button(header,"×",palette.raised,20)
 close.Size=UDim2.fromOffset(36,32);close.Position=UDim2.new(1,-45,0,24)
@@ -121,8 +121,8 @@ make("UIGradient",{Rotation=0,Color=ColorSequence.new({
     ColorSequenceKeypoint.new(1,palette.violet)
 })},line)
 make("UIGradient",{Rotation=0,Color=ColorSequence.new({
-    ColorSequenceKeypoint.new(0,Color3.fromRGB(37,20,62)),
-    ColorSequenceKeypoint.new(1,Color3.fromRGB(15,8,27))
+    ColorSequenceKeypoint.new(0,Color3.fromRGB(35,35,40)),
+    ColorSequenceKeypoint.new(1,Color3.fromRGB(12,12,15))
 })},header)
 local animatedBorder=make("UIGradient",{Rotation=0,Color=ColorSequence.new({
     ColorSequenceKeypoint.new(0,palette.sky),
@@ -131,7 +131,7 @@ local animatedBorder=make("UIGradient",{Rotation=0,Color=ColorSequence.new({
 })},mainStroke)
 TweenService:Create(animatedBorder,TweenInfo.new(7,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,-1,true),{Rotation=360}):Play()
 
--- ESTRELAS DA INTERFACE: efeito apenas visual, pode ser desligado em SETTINGS.
+-- DETALHES VISUAIS DA INTERFACE: efeito apenas visual, podem ser desligados em CONFIGURAÇÕES.
 local fireFX={embers=true, farmHUD=true}
 local menuEmbers={}
 header.ClipsDescendants=true
@@ -205,6 +205,10 @@ function v2.get(key,fallback)
     if value==nil then return fallback end
     return value
 end
+-- AUTO SALVAR vem sempre ligado, mesmo se um arquivo antigo tiver salvo false.
+v2.autoSaveEnabled=true
+v2.config.autoSaveEnabled=true
+_G.FireBladeV2SessionConfig=v2.config
 function v2.save()
     _G.FireBladeV2SessionConfig=v2.config
     if type(writefile)~="function" then return false end
@@ -217,6 +221,11 @@ function v2.save()
 end
 function v2.set(key,value)
     v2.config[key]=value
+    if key=="autoSaveEnabled" then v2.autoSaveEnabled=value==true end
+    if not v2.autoSaveEnabled then
+        _G.FireBladeV2SessionConfig=v2.config
+        return
+    end
     if v2.savePending then return end
     v2.savePending=true
     task.delay(.6,function()
@@ -258,19 +267,71 @@ local function listen(signal,fn)
     table.insert(tracked,c)
     return c
 end
-local toast=label(gui,"",12,palette.white,true,Enum.TextXAlignment.Center)
-toast.AnchorPoint=Vector2.new(.5,1)
-toast.Position=UDim2.new(.5,0,1,-15)
-toast.Size=UDim2.new(.85,0,0,38)
-toast.BackgroundTransparency=.03;toast.BackgroundColor3=palette.raised
-corner(toast,9);stroke(toast,palette.sky,1)
-toast.Visible=false;toast.ZIndex=60
+-- NOTIFICACAO YIN YANG: painel animado no canto superior direito.
+local toast=make("Frame",{
+    Name="YinYangNotification",AnchorPoint=Vector2.new(1,0),
+    Position=UDim2.new(1,360,0,94),Size=UDim2.fromOffset(310,82),
+    BackgroundColor3=Color3.fromRGB(8,8,11),BorderSizePixel=0,
+    Visible=false,ZIndex=60,ClipsDescendants=true
+},gui)
+corner(toast,13)
+local toastStroke=stroke(toast,palette.white,1.5,.08)
+local toastGradient=make("UIGradient",{
+    Rotation=25,Color=ColorSequence.new({
+        ColorSequenceKeypoint.new(0,Color3.fromRGB(32,32,38)),
+        ColorSequenceKeypoint.new(.48,Color3.fromRGB(10,10,13)),
+        ColorSequenceKeypoint.new(1,Color3.fromRGB(27,27,32))
+    })
+},toast)
+local toastIcon=make("Frame",{
+    Name="YinYangIcon",Position=UDim2.fromOffset(12,17),
+    Size=UDim2.fromOffset(46,46),BackgroundColor3=Color3.fromRGB(24,24,29),
+    BorderSizePixel=0,ZIndex=62
+},toast)
+corner(toastIcon,23);stroke(toastIcon,palette.sky,1)
+local toastSymbol=label(toastIcon,"☯",29,palette.white,true,Enum.TextXAlignment.Center)
+toastSymbol.Size=UDim2.fromScale(1,1);toastSymbol.ZIndex=63
+local toastTitle=label(toast,"YIN YANG  •  NOTIFICAÇÃO",11,palette.sky,true)
+toastTitle.Position=UDim2.fromOffset(69,12)
+toastTitle.Size=UDim2.new(1,-82,0,19);toastTitle.ZIndex=62
+local toastMessage=label(toast,"",14,palette.white,true)
+toastMessage.Position=UDim2.fromOffset(69,33)
+toastMessage.Size=UDim2.new(1,-82,0,35);toastMessage.ZIndex=62
+local toastLine=make("Frame",{
+    Name="NotificationTimer",Position=UDim2.new(0,0,1,-3),
+    Size=UDim2.new(1,0,0,3),BackgroundColor3=palette.white,
+    BorderSizePixel=0,ZIndex=64
+},toast)
+make("UIGradient",{Color=ColorSequence.new({
+    ColorSequenceKeypoint.new(0,Color3.fromRGB(85,85,95)),
+    ColorSequenceKeypoint.new(.5,Color3.fromRGB(255,255,255)),
+    ColorSequenceKeypoint.new(1,Color3.fromRGB(85,85,95))
+})},toastLine)
 local token=0
 local function notify(msg)
     if not running then return end
-    token+=1;local own=token
-    toast.Text=tostring(msg);toast.Visible=true
-    task.delay(3.5,function()if running and own==token then toast.Visible=false end end)
+    token+=1
+    local own=token
+    toastMessage.Text=tostring(msg)
+    toast.Visible=true
+    toast.Position=UDim2.new(1,330,0,94)
+    toastLine.Size=UDim2.new(1,0,0,3)
+    TweenService:Create(toast,TweenInfo.new(.38,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{
+        Position=UDim2.new(1,-18,0,94)
+    }):Play()
+    TweenService:Create(toastLine,TweenInfo.new(3.5,Enum.EasingStyle.Linear),{
+        Size=UDim2.new(0,0,0,3)
+    }):Play()
+    task.delay(3.5,function()
+        if running and own==token then
+            local out=TweenService:Create(toast,TweenInfo.new(.28,Enum.EasingStyle.Quad,Enum.EasingDirection.In),{
+                Position=UDim2.new(1,330,0,94)
+            })
+            out:Play()
+            out.Completed:Wait()
+            if running and own==token then toast.Visible=false end
+        end
+    end)
 end
 local originalNotify=notify
 notify=function(msg)
@@ -809,14 +870,28 @@ local function updateHitboxVisuals()
         end
     end
 end
--- ESP ORIGINAL V9: cores dos cargos independentes do tema verde da interface.
+-- Evento visual local: suspende apenas os destaques de Assassino/Xerife.
+local ghostEventActive=false
+-- ESP YIN YANG: cada cargo possui contraste e identificação próprios.
 local function getRoleColor(p)
-    local r=roles[p.Name] and roles[p.Name].Role
-    if r=="Murderer" then return Color3.fromRGB(210,105,255),state.espMurder end
-    if r=="Sheriff" then return Color3.fromRGB(0,170,255),state.espSheriff end
-    if r=="Hero" then return Color3.fromRGB(252,225,94),state.espSheriff end
-    if r=="Innocent" then return Color3.fromRGB(70,210,144),state.espInnocent end
-    return Color3.fromRGB(216,163,131),false
+    if ghostEventActive then
+        local info=roles[p.Name]
+        local role=type(info)=="table" and info.Role or nil
+        if role=="Murderer" or role=="Sheriff" or role=="Hero" then
+            return Color3.fromRGB(205,205,212),false
+        end
+    end
+    local info=roles[p.Name]
+    local r=type(info)=="table" and info.Role or nil
+    if r=="Murderer" then return Color3.fromRGB(245,245,245),state.espMurder end
+    -- Xerife/Hero em branco puro; inocentes em cinza escuro para não confundir.
+    if r=="Sheriff" or r=="Hero" then
+        return Color3.fromRGB(255,255,255),state.espSheriff
+    end
+    if r=="Innocent" then
+        return Color3.fromRGB(115,115,125),state.espInnocent
+    end
+    return Color3.fromRGB(205,205,212),false
 end
 local function updateESP(camera)
     for _,p in ipairs(Players:GetPlayers())do
@@ -839,13 +914,40 @@ local function updateESP(camera)
                     if state.espNames or v2.esp.distance then adorn(p,color,"name")end
                     if state.espTracers then adorn(p,color,"tracer")end
                     e=espFor(p);e.root=root
-                    if e.highlight then e.highlight.Enabled=roleEnabled end
+                    if e.highlight then
+                        e.highlight.Enabled=roleEnabled
+                        -- ASSASSINO: contraste Yin Yang fixo (preenchimento branco,
+                        -- contorno preto). Evita a alternancia preto/branco por frame.
+                        local roleInfo=roles[p.Name]
+                        local roleName=type(roleInfo)=="table" and roleInfo.Role or nil
+                        if roleName=="Murderer" then
+                            e.highlight.FillColor=Color3.fromRGB(245,245,245)
+                            e.highlight.OutlineColor=Color3.fromRGB(8,8,10)
+                            e.highlight.FillTransparency=.32
+                            e.highlight.OutlineTransparency=0
+                        else
+                            e.highlight.FillColor=color
+                            e.highlight.OutlineColor=color
+                            e.highlight.FillTransparency=.74
+                            e.highlight.OutlineTransparency=.1
+                        end
+                    end
                     if e.box then e.box.Visible=state.espBoxes end
                     if e.name then
                         e.name.Enabled=state.espNames or v2.esp.distance
                         for _,txt in ipairs(e.name:GetChildren()) do
                             if txt:IsA("TextLabel") then
-                                txt.Text=(state.espNames and p.DisplayName or "")
+                                local roleInfo=roles[p.Name]
+                                local roleName=type(roleInfo)=="table" and roleInfo.Role or nil
+                                local roleTag=""
+                                if roleName=="Sheriff" or roleName=="Hero" then
+                                    roleTag="[XERIFE] "
+                                elseif roleName=="Innocent" then
+                                    roleTag="[INOCENTE] "
+                                elseif roleName=="Murderer" then
+                                    roleTag="[ASSASSINO] "
+                                end
+                                txt.Text=(state.espNames and (roleTag..p.DisplayName) or "")
                                     ..(v2.esp.distance and string.format("  %d studs",math.floor(distance)) or "")
                             end
                         end
@@ -912,7 +1014,7 @@ local function updateGunAlerts()
 end
 
 -- COMPONENTES REUTILIZAVEIS DO MENU
-local side=make("ScrollingFrame",{Name="Sidebar",BackgroundColor3=Color3.fromRGB(13,8,25),
+local side=make("ScrollingFrame",{Name="Sidebar",BackgroundColor3=Color3.fromRGB(13,13,16),
     BorderSizePixel=0,Position=UDim2.fromOffset(9,87),Size=UDim2.new(0,153,1,-97),
     ScrollBarThickness=3,ScrollBarImageColor3=palette.sky,CanvasSize=UDim2.new(),
     AutomaticCanvasSize=Enum.AutomaticSize.Y},window)
@@ -926,15 +1028,15 @@ local currentPage=nil
 local tabCount=0
 local function addPage(id,icon,title)
     tabCount+=1
-    local tab=button(side,icon.."  "..title,Color3.fromRGB(24,12,42),16)
-    tab.TextColor3=Color3.fromRGB(255,255,255)
-    tab.TextStrokeColor3=Color3.fromRGB(75,25,115)
+    local tab=button(side,icon.."  "..title,Color3.fromRGB(25,25,29),16)
+    tab.TextColor3=Color3.fromRGB(250,250,252)
+    tab.TextStrokeColor3=Color3.fromRGB(75,75,82)
     tab.TextStrokeTransparency=.35
     tab.TextScaled=false
     tab.TextWrapped=false
     tab.Name="Slot_"..id
     local hiddenTabs={
-        avatarfx=true,purplefx=true,centralv8=true,blackdesign=true,blacklens=true,
+        avatarfx=true,yinfx=true,centralv8=true,blackdesign=true,blacklens=true,
         blacktools=true,blackcommand=true,blackmonitor=true,blackcamera=true,
         blackextras=true,blackstudio=true
     }
@@ -976,9 +1078,9 @@ local function addPage(id,icon,title)
             end
             local nav=pageButtons[key]
             if nav then
-                nav.BackgroundColor3=selected and Color3.fromRGB(92,35,155) or Color3.fromRGB(24,12,42)
-                nav.TextColor3=Color3.fromRGB(255,255,255)
-                nav.TextStrokeTransparency=.35
+                nav.BackgroundColor3=selected and Color3.fromRGB(238,238,242) or Color3.fromRGB(25,25,29)
+                nav.TextColor3=selected and Color3.fromRGB(8,8,10) or Color3.fromRGB(250,250,252)
+                nav.TextStrokeTransparency=selected and 1 or .35
                 nav.ZIndex=7
                 local edge=nav:FindFirstChild("GrassAccent")
                 if edge then edge.Visible=selected end
@@ -992,7 +1094,7 @@ end
 local function choosePage(id)
     local t=pageButtons[id]
     if not t then
-        warn("[INFINITY X] Aba inexistente: "..tostring(id))
+        warn("[YIN YANG ☯] Aba inexistente: "..tostring(id))
         return
     end
     for key,pg in pairs(pages)do
@@ -1004,7 +1106,9 @@ local function choosePage(id)
         end
         local nav=pageButtons[key]
         if nav then
-            nav.BackgroundColor3=selected and Color3.fromRGB(70,31,112) or palette.raised
+            nav.BackgroundColor3=selected and Color3.fromRGB(238,238,242) or palette.raised
+            nav.TextColor3=selected and Color3.fromRGB(8,8,10) or palette.white
+            nav.TextStrokeTransparency=selected and 1 or .35
             nav.ZIndex=7
             local edge=nav:FindFirstChild("GrassAccent")
             if edge then edge.Visible=selected end
@@ -1018,7 +1122,7 @@ local function paneRow(page,height)
         BackgroundColor3=palette.surface,BorderSizePixel=0},page)
     corner(frame,11);stroke(frame,palette.border,1,.38)
     make("Frame",{Name="SlotBevel",Size=UDim2.new(1,-4,0,3),Position=UDim2.fromOffset(2,2),
-        BackgroundColor3=Color3.fromRGB(133,83,190),BackgroundTransparency=.72,
+        BackgroundColor3=Color3.fromRGB(120,120,128),BackgroundTransparency=.72,
         BorderSizePixel=0,ZIndex=1},frame)
     make("Frame",{Name="SlotSide",Size=UDim2.new(0,4,1,-10),Position=UDim2.fromOffset(0,5),
         BackgroundColor3=palette.sky,BackgroundTransparency=.3,
@@ -1027,22 +1131,22 @@ local function paneRow(page,height)
 end
 local function uiSection(page,name)
     local wrap=make("Frame",{Size=UDim2.new(1,-3,0,38),BackgroundTransparency=1},page)
-    local title=label(wrap,name,19,Color3.fromRGB(255,225,255),true)
+    local title=label(wrap,name,19,Color3.fromRGB(245,245,248),true)
     title.Size=UDim2.new(1,-10,1,0)
     title.Position=UDim2.fromOffset(5,0)
 end
 local function uiNote(page,msg,minHeight)
     local height=minHeight or (type(msg)=="string" and #msg>170 and 78 or 58)
     local box=paneRow(page,height)
-    local text=label(box,msg,16,Color3.fromRGB(255,250,255),true)
+    local text=label(box,msg,16,Color3.fromRGB(245,245,248),true)
     text.Position=UDim2.fromOffset(11,5);text.Size=UDim2.new(1,-22,1,-10)
     return text
 end
 local function uiButton(page,title,fn)
     local row=paneRow(page,54)
-    local name=label(row,title,17,Color3.fromRGB(255,255,255),true)
+    local name=label(row,title,17,Color3.fromRGB(250,250,252),true)
     name.Position=UDim2.fromOffset(12,5);name.Size=UDim2.new(1,-100,1,-10)
-    local b=button(row,"USAR",Color3.fromRGB(115,35,190),14)
+    local b=button(row,"USAR",Color3.fromRGB(92,92,100),14)
     b.Size=UDim2.fromOffset(76,34);b.Position=UDim2.new(1,-86,.5,-17)
     listen(b.MouseButton1Click,function()
         if not running then return end
@@ -1053,10 +1157,10 @@ local function uiButton(page,title,fn)
 end
 local function uiToggle(page,title,initial,fn)
     local row=paneRow(page,56)
-    local name=label(row,title,17,Color3.fromRGB(255,255,255),true)
+    local name=label(row,title,17,Color3.fromRGB(250,250,252),true)
     name.Position=UDim2.fromOffset(12,4);name.Size=UDim2.new(1,-112,1,-8)
     local enabled=initial==true
-    local b=button(row,enabled and "LIGADO" or "DESLIGADO",enabled and Color3.fromRGB(105,35,170) or Color3.fromRGB(42,27,60),12)
+    local b=button(row,enabled and "LIGADO" or "DESLIGADO",enabled and Color3.fromRGB(105,35,170) or Color3.fromRGB(45,45,51),12)
     b.Size=UDim2.fromOffset(94,36);b.Position=UDim2.new(1,-104,.5,-18)
     local function setValue(nextValue,callCallback)
         local previous=enabled
@@ -1082,9 +1186,9 @@ local function uiToggle(page,title,initial,fn)
 end
 local function uiSlider(page,title,min,max,default,step,fn)
     local row=paneRow(page,78)
-    local name=label(row,title,16,Color3.fromRGB(255,255,255),true)
+    local name=label(row,title,16,Color3.fromRGB(250,250,252),true)
     name.Position=UDim2.fromOffset(10,5);name.Size=UDim2.new(1,-67,0,22)
-    local value=label(row,tostring(default),16,Color3.fromRGB(255,225,255),true,Enum.TextXAlignment.Right)
+    local value=label(row,tostring(default),16,Color3.fromRGB(245,245,248),true,Enum.TextXAlignment.Right)
     value.Position=UDim2.new(1,-68,0,5);value.Size=UDim2.fromOffset(58,24)
     local bar=make("Frame",{BackgroundColor3=palette.border,BorderSizePixel=0,
         Position=UDim2.fromOffset(12,50),Size=UDim2.new(1,-24,0,10),Active=true},row)
@@ -1121,10 +1225,10 @@ local function uiSlider(page,title,min,max,default,step,fn)
 end
 local function uiDrop(page,title,opts,initial,fn)
     local row=paneRow(page,62)
-    local name=label(row,title,14,Color3.fromRGB(255,255,255),true)
+    local name=label(row,title,14,Color3.fromRGB(250,250,252),true)
     name.Position=UDim2.fromOffset(10,4);name.Size=UDim2.new(1,-20,0,23)
     local index=table.find(opts,initial)or 1
-    local choose=button(row,"◀  "..tostring(opts[index]).."  ▶",Color3.fromRGB(42,24,65),13)
+    local choose=button(row,"◀  "..tostring(opts[index]).."  ▶",Color3.fromRGB(38,38,44),13)
     choose.Position=UDim2.fromOffset(10,29);choose.Size=UDim2.new(1,-20,0,26)
     listen(choose.MouseButton1Click,function()
         index=index%#opts+1
@@ -1134,75 +1238,75 @@ local function uiDrop(page,title,opts,initial,fn)
     return choose
 end
 
-local dashboard=addPage("dashboard","✦","PURPLE HUB")
+local dashboard=addPage("dashboard","☯","YIN YANG HUB")
 local main=addPage("main","","INÍCIO")
 local character=addPage("character","🧍","PERSONAGEM")
 local esp=addPage("esp","👁","ESP")
 local aim=addPage("aimbot","🎯","AIMBOT")
-local innocent=addPage("innocent","🛡","INNOCENT")
-local murder=addPage("murder","🔪","MURDER")
-local sheriff=addPage("sheriff","🔫","SHERIFF")
-local settings=addPage("settings","⚙","SETTINGS")
+local innocent=addPage("innocent","🛡","INOCENTE")
+local murder=addPage("murder","🔪","ASSASSINO")
+local sheriff=addPage("sheriff","🔫","XERIFE")
+local settings=addPage("settings","⚙","CONFIGURAÇÕES")
 local farmPage=addPage("farm","","AUTO FARM")
 -- Aba PROTEGER removida conforme solicitado.
 
-v2.crossPage=addPage("crosshair","🎯","CROSSHAIR")
+v2.crossPage=addPage("crosshair","🎯","MIRA")
 v2.buttonsPage=addPage("buttons","🎮","BOTÕES")
 v2.performancePage=addPage("performance","📊","FPS / VISUAL")
 local avatarFXPage=addPage("avatarfx","","EFEITOS DO AVATAR")
-local purplePage=addPage("purplefx","","TEMA / INTERFACE")
+local yinPage=addPage("yinfx","","TEMA / INTERFACE")
 
 
-uiSection(dashboard,"✦ PURPLE NEON HUB  /  CONTROL CENTER")
-uiNote(dashboard,"MENU V26 • Interface profissional Purple Neon. Acesso rápido aos farms, personagem, ESP e configurações.",66)
+uiSection(dashboard,"☯ YIN YANG HUB  /  CENTRAL DE CONTROLE")
+uiNote(dashboard,"YIN YANG ☯ • Interface BLACK & WHITE em Português BR. Acesso rápido às funções, personagem, ESP e configurações.",66)
 uiButton(dashboard,"🪙 Abrir Auto Farm",function() choosePage("farm") end)
 uiButton(dashboard,"🧍 Abrir Personagem",function() choosePage("character") end)
 uiButton(dashboard,"👁 Abrir ESP",function() choosePage("esp") end)
 uiButton(dashboard,"⚙ Abrir Settings",function() choosePage("settings") end)
 uiNote(dashboard,"SEGURO corrigido: agora seleciona somente moedas/coletáveis válidos do CoinContainer, usando a mesma checagem visual do farm normal. Objetos aleatórios do mapa são ignorados.",78)
 
-uiSection(main," INFINITY X • V26")
+uiSection(main," YIN YANG ☯ • V26")
 choosePage("dashboard")
-uiSection(purplePage,"PURPLE NEON — NOVA INTERFACE")
-uiNote(purplePage,"Nova interface Purple Neon: fundo violeta escuro, bordas neon, destaques roxos e partículas opcionais.")
-uiToggle(purplePage,"Linhas discretas do fundo",true,function(on)
+uiSection(yinPage,"YIN YANG ☯ — TEMA BLACK & WHITE")
+uiNote(yinPage,"Tema Yin Yang: fundo preto, detalhes brancos, contraste elegante e partículas opcionais.")
+uiToggle(yinPage,"Linhas discretas do fundo",true,function(on)
     for _,pixel in ipairs(minecraftDecor) do
         if pixel and pixel.Parent and pixel.Name=="PixelPedra" then pixel.Visible=on end
     end
     notify(on and "Detalhes do fundo ativados" or "Detalhes do fundo desligados")
 end)
-uiToggle(purplePage,"Faixa superior vermelha",true,function(on)
+uiToggle(yinPage,"Faixa superior branca",true,function(on)
     grassTop.Visible=on
     for _,pixel in ipairs(minecraftDecor) do
         if pixel and pixel.Parent and pixel.Name=="PixelGrama" then pixel.Visible=on end
     end
 end)
-uiToggle(purplePage,"Particulas do menu",true,function(on)
+uiToggle(yinPage,"Particulas do menu",true,function(on)
     for _,ember in ipairs(menuEmbers) do ember.Visible=on end
     notify(on and "Particulas ativadas" or "Particulas desativadas")
 end)
-uiToggle(purplePage,"Borda animada",true,function(on)
+uiToggle(yinPage,"Borda animada",true,function(on)
     animatedBorder.Enabled=on
     mainStroke.Thickness=on and 2.6 or 1
     mainStroke.Color=on and palette.sky or palette.border
     notify(on and "Bordas neon ativadas" or "Bordas discretas ativadas")
 end)
-uiToggle(purplePage,"🔊 Sons dos botoes",true,function(on)
+uiToggle(yinPage,"🔊 Sons dos botoes",true,function(on)
     v2.soundOn=on
 end)
-uiToggle(purplePage,"Marcador da mira",true,function(on)
+uiToggle(yinPage,"Marcador da mira",true,function(on)
     state.aimMarkerEnabled=on
 end)
-uiButton(purplePage,"🎯 Abrir a aba AIMBOT",function()
+uiButton(yinPage,"🎯 Abrir a aba AIMBOT",function()
     choosePage("aimbot")
 end)
 
-uiNote(main,"Abas CHARACTER, ESP, AIMBOT, INNOCENT, MURDER, SHERIFF e SETTINGS. AUTO FARM MOEDA + ANDAR RÁPIDO + SEGURO DOCES AIR WALK + FARM INTELIGENTE.")
+uiNote(main,"Abas PERSONAGEM, ESP, MIRA, INOCENTE, ASSASSINO, XERIFE e CONFIGURAÇÕES. AUTO FARM MOEDA + ANDAR RÁPIDO + SEGURO DOCES AIR WALK + FARM INTELIGENTE.")
 local roleText=uiNote(main,"Cargo: verificando...  •  Sistema: ON")
 uiButton(main,"Atualizar cargo da partida",function()
     fetchRoles(true);notify("Cargo atual: "..state.role)
 end)
-uiNote(main," CTRL + M: mostrar/esconder • X: minimizar. Visual Dark Black. V23: AUTO FARM, personagem, ESP e demais abas preservadas.")
+uiNote(main,"CTRL + M: mostrar/esconder • X: minimizar. Identidade visual YIN YANG ☯ em preto, branco e cinza.")
 
 -- FARM INTELIGENTE: calcula uma rota curta com ate dois destinos.
 -- Mantem a prioridade nos objetos proximos e desempata a favor de agrupamentos.
@@ -1257,8 +1361,8 @@ local function registerFarmCollection() end
 -- AUTO FARM DE MOEDAS: baseado em MapID / CoinContainer / CoinVisual / Collected.
 -- Sem coletar a distancia. A movimentacao e local; o servidor decide se a moeda foi recebida.
 local coinFarm={
-    enabled=false, speed=25, walkFastSpeed=100, mode="normal", tpTimeout=.65, tpMinWait=2, tpMaxWait=5, radius=350,
-    goalEnabled=false, goal=100, collected=0, elapsed=0, startedAt=nil,
+    enabled=false, speed=25, walkFastSpeed=25, mode="normal", tpTimeout=.65, tpMinWait=2, tpMaxWait=5, radius=350,
+    goalEnabled=false, goal=100, goalNotified=false, collected=0, elapsed=0, startedAt=nil,
     token=0, tween=nil, status="Desligado", blocked=setmetatable({},{__mode="k"}),
     noCoinSince=nil, noCoinMap=nil, noCoinHumanoid=nil, noCoinResetPending=false,
     walkSpeedHumanoid=nil, walkSpeedBefore=nil
@@ -1365,24 +1469,66 @@ local function coinNearAnotherPlayer(coin)
     return false
 end
 
+-- Identifica a ameaça relevante para a seleção de moedas. A proteção contra
+-- Murderer só é ativada quando ele está a até 20 studs do jogador; quando o
+-- próprio jogador é Murderer, o Sheriff é tratado como ameaça durante a rodada.
+local function coinThreatInfo(root)
+    fetchRoles()
+    if state.role=="Murderer" then
+        local sheriff=rolePlayer("Sheriff")
+        local sheriffRoot=sheriff and sheriff.Character and sheriff.Character:FindFirstChild("HumanoidRootPart")
+        if sheriffRoot then return sheriffRoot,"Sheriff" end
+        return nil,nil
+    end
+
+    local murderer=rolePlayer("Murderer")
+    if murderer and murderer~=player then
+        local murdererRoot=murderer.Character and murderer.Character:FindFirstChild("HumanoidRootPart")
+        if murdererRoot and (root.Position-murdererRoot.Position).Magnitude<=20 then
+            return murdererRoot,"Murderer"
+        end
+    end
+    return nil,nil
+end
+
 local function nearestCoin(root)
     local map=farmMap()
     if not map then return nil,false end
     local container=map:FindFirstChild("CoinContainer",true)
     if not container then return nil,false end
+
+    local threatRoot,threatName=coinThreatInfo(root)
     local options={}
     for _,coin in ipairs(container:GetDescendants()) do
         if coinAvailable(coin) and not coinNearAnotherPlayer(coin) and (coinFarm.blocked[coin] or 0)<=os.clock() then
             local distance=(root.Position-coin.Position).Magnitude
             if distance<=coinFarm.radius then
-                table.insert(options,{obj=coin,pos=coin.Position,d=distance})
+                local threatDistance=threatRoot and (threatRoot.Position-coin.Position).Magnitude or nil
+                table.insert(options,{obj=coin,pos=coin.Position,d=distance,threatDistance=threatDistance})
             end
         end
     end
-    table.sort(options,function(a,b) return a.d<b.d end)
-    local choice=coinFarm.mode=="tp" and options[1] or chooseSmartTarget(options)
+
+    local choice
+    if threatRoot then
+        -- Sob ameaça, a distância até o jogador ameaçador tem prioridade em
+        -- todos os modos; desempata pela moeda mais próxima do próprio jogador.
+        table.sort(options,function(a,b)
+            if math.abs(a.threatDistance-b.threatDistance)>.05 then
+                return a.threatDistance>b.threatDistance
+            end
+            return a.d<b.d
+        end)
+        choice=options[1]
+    else
+        table.sort(options,function(a,b) return a.d<b.d end)
+        choice=coinFarm.mode=="tp" and options[1] or chooseSmartTarget(options)
+    end
+
     if choice then
-        smartFarm.decision=string.format("Moeda a %d studs (%s)",math.floor(choice.d),coinFarm.mode=="tp" and "TP rapido" or (smartFarm.enabled and "rota inteligente" or "mais proxima"))
+        local selection=threatRoot and ("longe do "..threatName)
+            or (coinFarm.mode=="tp" and "TP rapido" or (smartFarm.enabled and "rota inteligente" or "mais proxima"))
+        smartFarm.decision=string.format("Moeda a %d studs (%s)",math.floor(choice.d),selection)
     end
     return choice and choice.obj or nil,true
 end
@@ -1416,21 +1562,38 @@ local function farmCoinLoop(token)
                 applyCoinWalkSpeed(hum)
             end
             local activeMap=farmMap()
-            if activeMap and (coinFarm.noCoinMap~=activeMap or coinFarm.noCoinHumanoid~=hum) then
+            local inActiveRound=player:GetAttribute("Alive")==true
+            local coin,mapExists=nearestCoin(root)
+
+            -- Fora de uma rodada real, nunca inicia nem mantém o temporizador de reset.
+            if not inActiveRound then
+                coinFarm.noCoinSince=nil
+                coinFarm.noCoinMap=nil
+                coinFarm.noCoinHumanoid=nil
+                coinFarm.noCoinResetPending=false
+            elseif activeMap and mapExists and not coin then
+                -- Só conta os 10 segundos quando a rodada está ativa e não há moeda-alvo disponível.
+                if coinFarm.noCoinMap~=activeMap or coinFarm.noCoinHumanoid~=hum or not coinFarm.noCoinSince then
+                    coinFarm.noCoinMap=activeMap
+                    coinFarm.noCoinHumanoid=hum
+                    coinFarm.noCoinSince=os.clock()
+                    coinFarm.noCoinResetPending=false
+                end
+                if not coinFarm.noCoinResetPending and os.clock()-coinFarm.noCoinSince>=10 then
+                    coinFarm.noCoinResetPending=true
+                    farmStatus("Rodada ativa sem moedas por 10 segundos. Reiniciando personagem...")
+                    notify("Rodada ativa sem moedas por 10 segundos. Reiniciando personagem...")
+                    pcall(function() hum.Health=0 end)
+                    task.wait(.5)
+                end
+            elseif coin then
+                -- Encontrou uma moeda: cancela qualquer contagem anterior.
+                coinFarm.noCoinSince=nil
                 coinFarm.noCoinMap=activeMap
                 coinFarm.noCoinHumanoid=hum
-                coinFarm.noCoinSince=os.clock()
                 coinFarm.noCoinResetPending=false
             end
-            if activeMap and coinFarm.noCoinSince and not coinFarm.noCoinResetPending
-                and os.clock()-coinFarm.noCoinSince>=10 then
-                coinFarm.noCoinResetPending=true
-                farmStatus("10 segundos sem coletar moeda. Reiniciando personagem...")
-                notify("10 segundos sem coleta! Reiniciando personagem...")
-                pcall(function() hum.Health=0 end)
-                task.wait(.5)
-            end
-            local coin,mapExists=nearestCoin(root)
+
             if not mapExists then
                 coinFarm.noCoinSince=nil
                 coinFarm.noCoinMap=nil
@@ -1473,19 +1636,28 @@ local function farmCoinLoop(token)
                     end
                 elseif dist>2.5 and coinAvailable(coin) and not coinNearAnotherPlayer(coin) and coin:IsDescendantOf(workspace) then
                     if walkingFast then
-                        -- MoveTo usa a caminhada real do Humanoid; o slider altera WalkSpeed.
+                        -- Caminha ate a moeda no nivel do chao, sem tentar subir ate a altura do objeto.
                         applyCoinWalkSpeed(hum)
-                        hum:MoveTo(coin.Position)
-                        local deadline=os.clock()+math.clamp(dist/math.max(coinFarm.walkFastSpeed,1)*2.5+1,2,12)
+                        local targetPosition=coin.Position
+                        local rayParams=RaycastParams.new()
+                        rayParams.FilterType=Enum.RaycastFilterType.Exclude
+                        rayParams.FilterDescendantsInstances={root.Parent,coin}
+                        local floorHit=workspace:Raycast(coin.Position+Vector3.new(0,12,0),Vector3.new(0,-40,0),rayParams)
+                        if floorHit then
+                            targetPosition=Vector3.new(coin.Position.X,floorHit.Position.Y+3,coin.Position.Z)
+                        end
+                        hum:MoveTo(targetPosition)
+                        local deadline=os.clock()+math.clamp(dist/math.max(coinFarm.walkFastSpeed,1)*2.5+2,3,18)
                         while running and coinFarm.enabled and coinFarm.token==token
                             and hum.Health>0 and root.Parent and coin.Parent
                             and coinAvailable(coin) and not coinNearAnotherPlayer(coin)
-                            and (root.Position-coin.Position).Magnitude>2.5
+                            and (Vector3.new(root.Position.X,0,root.Position.Z)-Vector3.new(targetPosition.X,0,targetPosition.Z)).Magnitude>3.5
                             and os.clock()<deadline do
                             applyCoinWalkSpeed(hum)
                             task.wait(.05)
                         end
-                        completed=(root.Position-coin.Position).Magnitude<=2.5
+                        local horizontalDistance=(Vector3.new(root.Position.X,0,root.Position.Z)-Vector3.new(targetPosition.X,0,targetPosition.Z)).Magnitude
+                        completed=horizontalDistance<=4.5
                         if not completed then
                             pcall(function() hum:MoveTo(root.Position) end)
                         end
@@ -1511,13 +1683,13 @@ local function farmCoinLoop(token)
                     coinFarm.noCoinResetPending=false
                     registerFarmCollection()
                     v2.clearFailure(coin)
-                    if coinFarm.goalEnabled and coinFarm.goal>0 and coinFarm.collected>=coinFarm.goal then
-                        stopCoinFarm()
-                        if setCoinFarmToggle then setCoinFarmToggle(false,false) end
-                        farmStatus("Meta de moedas atingida!")
-                        break
+                    if coinFarm.goalEnabled and coinFarm.goal>0 and coinFarm.collected>=coinFarm.goal and not coinFarm.goalNotified then
+                        coinFarm.goalNotified=true
+                        farmStatus("Meta de moedas atingida; Auto Farm continua ativo!")
+                        notify("Meta de moedas atingida; Auto Farm continua ativo!")
+                    else
+                        farmStatus("Coleta detectada! Buscando próxima moeda...")
                     end
-                    farmStatus("Coleta detectada! Buscando próxima moeda...")
                 elseif completed and coin.Parent and (root.Position-coin.Position).Magnitude<=8 then
                     farmStatus("Aguardando confirmação de coleta...")
                     local timeout=os.clock()+(fast and coinFarm.tpTimeout or 1.7)
@@ -1538,13 +1710,13 @@ local function farmCoinLoop(token)
                         coinFarm.noCoinResetPending=false
                         registerFarmCollection()
                         v2.clearFailure(coin)
-                        if coinFarm.goalEnabled and coinFarm.goal>0 and coinFarm.collected>=coinFarm.goal then
-                            stopCoinFarm()
-                            if setCoinFarmToggle then setCoinFarmToggle(false,false) end
-                            farmStatus("Meta de moedas atingida!")
-                            break
+                        if coinFarm.goalEnabled and coinFarm.goal>0 and coinFarm.collected>=coinFarm.goal and not coinFarm.goalNotified then
+                            coinFarm.goalNotified=true
+                            farmStatus("Meta de moedas atingida; Auto Farm continua ativo!")
+                            notify("Meta de moedas atingida; Auto Farm continua ativo!")
+                        else
+                            farmStatus("Coleta detectada! Buscando próxima moeda...")
                         end
-                        farmStatus("Coleta detectada! Buscando próxima moeda...")
                     else
                         coinFarm.blocked[coin]=os.clock()+v2.failedCooldown(coin,1.25)
                         farmStatus("Coleta não confirmada. Tentando outra moeda...")
@@ -1576,7 +1748,7 @@ local function startCoinFarm()
         while running and coinFarm.enabled and coinFarm.token==token do
             local ok,err=pcall(farmCoinLoop,token)
             if ok then break end
-            warn("[INFINITY X Auto Farm Moedas - recuperacao] "..tostring(err))
+            warn("[YIN YANG ☯ Auto Farm Moedas - recuperacao] "..tostring(err))
             if not running or not coinFarm.enabled or coinFarm.token~=token then break end
             farmStatus("Erro temporario; recuperando automaticamente...")
             notify("Auto Farm encontrou um erro temporario. Tentando continuar...")
@@ -1586,7 +1758,7 @@ local function startCoinFarm()
 end
 uiSection(farmPage,"🪙 AUTO FARM MOEDA")
 uiNote(farmPage,"AUTO FARM: sem limite fixo de 50 moedas. O contador continua enquanto o farm estiver ligado; a meta opcional fica desligada por padrão.",58)
-uiNote(farmPage,"Se passar 10 segundos sem confirmar uma coleta, o personagem reinicia. Após o respawn, o farm continua procurando moedas. Moedas próximas de outro jogador são ignoradas para reduzir disputa de alvo.")
+uiNote(farmPage,"O personagem só reinicia se estiver dentro de uma rodada ativa e não houver moedas disponíveis por 10 segundos. Fora da partida, o temporizador é cancelado. Após o respawn, o farm continua procurando moedas.")
 local setRiskFarmToggle, setGroundFarmToggle  -- Sempre um modo de movimento por vez.
 -- Dois botoes, um unico loop: os modos nao podem rodar simultaneamente.
 do
@@ -1597,7 +1769,7 @@ do
             return
         end
         if not state.scriptEnabled then
-            notify("Ative as funções do script em SETTINGS")
+            notify("Ative as funções do script em CONFIGURAÇÕES")
             setCoinFarmToggle(false,false)
             return
         end
@@ -1621,18 +1793,18 @@ do
         changeMode(on,"tp")
     end)
     tpSetter=tp
-    local _,walkFast=uiToggle(farmPage,"⚡ AUTO FARM ANDANDO — Independente",false,function(on)
+    local _,walkFast=uiToggle(farmPage,"🚶 AUTO FARM ANDANDO ATÉ A MOEDA — ON/OFF",false,function(on)
         changeMode(on,"walkfast")
     end)
     walkFastSetter=walkFast
-    uiSlider(farmPage,"Velocidade real do personagem (WalkSpeed)",50,200,100,5,function(value)
-        coinFarm.walkFastSpeed=math.clamp(value,50,200)
+    uiSlider(farmPage,"Velocidade ao caminhar até a moeda (25–30)",25,30,25,1,function(value)
+        coinFarm.walkFastSpeed=math.clamp(value,25,30)
         if coinFarm.enabled and coinFarm.mode=="walkfast" then
             local _,hum=getChar()
             if hum and hum.Health>0 then applyCoinWalkSpeed(hum) end
         end
     end)
-    uiNote(farmPage,"Modo Andando: WalkSpeed real (50–200) e NoClip automatico no tronco/cabeca/bracos. Pes e pernas ficam com a colisao original para ajudar a manter o chao; Anti-Void continua ativo.",72)
+    uiNote(farmPage,"Modo Andando: o personagem caminha de verdade até a moeda mais próxima, com velocidade ajustável de 25 a 30. Se o alvo sumir ou ficar indisponível, procura outra moeda automaticamente.",72)
     setCoinFarmToggle=function(on,callCallback)
         if on then
             normalSetter(true,callCallback)
@@ -1654,24 +1826,27 @@ do
     end)
     uiNote(farmPage,"TP Rápido: espera um tempo aleatório entre o mínimo e o máximo configurados (padrão: 2 a 5 segundos) antes de cada teleporte. Depois aguarda a confirmação da coleta pelo jogo.",68)
 end
-uiSlider(farmPage,"Velocidade do Auto Farm (studs/s)",10,120,25,5,function(v)
+uiSlider(farmPage,"Velocidade do Auto Farm normal (studs/s)",25,30,25,1,function(v)
     coinFarm.speed=v
 end)
 uiSlider(farmPage,"Alcance para procurar moedas (studs)",50,1000,350,25,function(v)
     coinFarm.radius=v
     mapScan.expires=0
 end)
-uiToggle(farmPage,"Parar ao atingir a meta de moedas",false,function(on)
+uiToggle(farmPage,"Avisar ao atingir a meta de moedas (sem parar)",false,function(on)
     coinFarm.goalEnabled=on
-    notify(on and "Meta automática ativada" or "Meta automática desativada")
+    coinFarm.goalNotified=false
+    notify(on and "Aviso de meta ativado" or "Aviso de meta desativado")
 end)
 uiSlider(farmPage,"Meta de moedas (quando ativada)",10,500,100,10,function(v)
     coinFarm.goal=v
+    coinFarm.goalNotified=false
 end)
 local coinFarmStatus=uiNote(farmPage,"STATUS: Desligado",66)
 local coinFarmStats=uiNote(farmPage,"MOEDAS: 0   •   POR HORA: 0   •   TEMPO: 00:00")
 uiButton(farmPage,"Zerar contador de moedas",function()
     coinFarm.collected=0
+    coinFarm.goalNotified=false
     coinFarm.elapsed=0
     coinFarm.startedAt=coinFarm.enabled and os.clock() or nil
     notify("Contador do Auto Farm zerado")
@@ -1774,6 +1949,61 @@ local function candyValid(obj)
     if v and v:GetAttribute("Collected")==true then return false end
     return candyPosition(obj)~=nil
 end
+
+-- VISUAL YIN YANG NAS MOEDAS: somente aparência local; não altera coleta,
+-- valor, colisão ou dados do servidor. Executa automaticamente ao abrir o script.
+local yinCoinMarks=setmetatable({},{__mode="k"})
+local function applyYinCoinVisual(part)
+    if not part or not part:IsA("BasePart") or yinCoinMarks[part] or not part.Parent then return end
+    yinCoinMarks[part]=true
+    local old=part:FindFirstChild("YinYangCoinVisual")
+    if old then old:Destroy() end
+    local bill=Instance.new("BillboardGui")
+    bill.Name="YinYangCoinVisual"
+    bill.Size=UDim2.fromOffset(34,34)
+    bill.StudsOffset=Vector3.new(0,0.12,0)
+    bill.AlwaysOnTop=false
+    bill.LightInfluence=0
+    bill.MaxDistance=90
+    bill.Adornee=part
+    bill.Parent=part
+    local disk=Instance.new("Frame")
+    disk.Name="YinYangDisk"
+    disk.Size=UDim2.fromScale(1,1)
+    disk.BackgroundColor3=Color3.fromRGB(8,8,10)
+    disk.BorderSizePixel=0
+    disk.Parent=bill
+    local round=Instance.new("UICorner")
+    round.CornerRadius=UDim.new(1,0)
+    round.Parent=disk
+    local edge=Instance.new("UIStroke")
+    edge.Color=Color3.fromRGB(245,245,245)
+    edge.Thickness=1.5
+    edge.Parent=disk
+    local symbol=Instance.new("TextLabel")
+    symbol.Name="Symbol"
+    symbol.BackgroundTransparency=1
+    symbol.Size=UDim2.fromScale(1,1)
+    symbol.Font=Enum.Font.GothamBlack
+    symbol.Text="☯"
+    symbol.TextColor3=Color3.fromRGB(255,255,255)
+    symbol.TextScaled=true
+    symbol.Parent=disk
+end
+task.spawn(function()
+    while script.Parent do
+        local map=activeCandyMap()
+        local container=map and map:FindFirstChild("CoinContainer",true)
+        if container then
+            for _,obj in ipairs(container:GetDescendants()) do
+                if obj:IsA("BasePart") and coinAvailable(obj) then
+                    applyYinCoinVisual(obj)
+                end
+            end
+        end
+        task.wait(1)
+    end
+end)
 -- Cache de objetos: a versao anterior varria o Workspace inteiro muitas vezes por segundo.
 -- A lista eh reavaliada a cada 2 s ou quando o mapa ativo muda.
 local candyCache={map=nil,expire=0,items={},hasMap=false}
@@ -1932,7 +2162,7 @@ local function approachCandy(sweet,hum,root,tokenId,hold)
     while riskActive(hum,root,sweet,tokenId) and os.clock()-started<2.4 do
         local pos=candyPosition(sweet)
         if not pos then return false end
-        hold.Position=pos+Vector3.new(0,1.65,0)
+        hold.Position=pos
         local dxz=Vector3.new(root.Position.X-pos.X,0,root.Position.Z-pos.Z).Magnitude
         local dy=math.abs(root.Position.Y-(pos.Y+1.65))
         if dxz<=2.8 and dy<=3.5 then
@@ -1946,7 +2176,7 @@ local function approachCandy(sweet,hum,root,tokenId,hold)
     return false
 end
 
--- AIR WALK vertical 3D: vai diretamente ate o doce, inclusive em outro andar.
+-- AIR WALK vertical 3D: vai diretamente ao centro do doce, subindo ou descendo conforme a altura, inclusive em outro andar.
 -- Com NoClip automatico dos SEGUROS, nao exige subir ate uma altura fixa antes.
 -- BETA fixa velocidade em 35 studs/s; normal fica entre 20–35. Coleta depende do servidor.
 local function flyToCandy(sweet,hum,root,tokenId)
@@ -1969,7 +2199,7 @@ local function flyToCandy(sweet,hum,root,tokenId)
         local now=os.clock()
         local pos=candyPosition(sweet)
         if not pos then return false end
-        local goal=pos+Vector3.new(0,1.65,0)
+        local goal=pos
         local delta=goal-root.Position
         local distance=delta.Magnitude
         local horizontal=Vector3.new(delta.X,0,delta.Z).Magnitude
@@ -2071,7 +2301,7 @@ local function groundUnstuckTeleport(sweet,hum,root,tokenId,hold)
     return false
 end
 
--- SEGURO ANDANDO V2: rota direta 3D, um coletavel por vez, SEM esperar
+-- SEGURO ANDANDO V2: rota 3D ate o centro do coletavel, subindo e descendo conforme a altura, um por vez, SEM esperar
 -- PathfindingService calcular um caminho inteiro. Procura se apareceu outro
 -- coletavel nitidamente mais proximo e deixa o loop selecionar o novo alvo.
 -- Velocidade normal 20-45 studs/s; somente o BETA usa 75.
@@ -2101,7 +2331,7 @@ local function moveGroundToCandy(sweet,hum,root,tokenId)
             pcall(function() hum:Move(Vector3.zero,false) end)
             return closestDistance<=7
         end
-        local goal=pos+Vector3.new(0,1.65,0)
+        local goal=pos
         local delta=goal-root.Position
         local distance=delta.Magnitude
         closestDistance=math.min(closestDistance,distance)
@@ -2349,7 +2579,7 @@ local function startRiskCandy()
         while running and riskCandy.enabled and riskCandy.token==id do
             local ok,err=pcall(riskCandyLoop,id)
             if ok then break end
-            warn("[INFINITY X Auto Farm Doces - recuperacao] "..tostring(err))
+            warn("[YIN YANG ☯ Auto Farm Doces - recuperacao] "..tostring(err))
             if not running or not riskCandy.enabled or riskCandy.token~=id then break end
             pcall(restoreRiskFlight)
             riskCandy.collectingActive=false
@@ -2363,7 +2593,7 @@ uiSection(farmPage,"☢️ AUTO FARM SEGURO — DOCES (AIR 35 / ANDANDO BETA 75)
 uiNote(farmPage," AIR WALK 3D: normal de 20 a 35 studs/s. Ative o BETA para fixar 35 studs/s, inclusive em pisos acima e abaixo.")
 local _,riskToggleSetter=uiToggle(farmPage,"☢️ Auto Farm SEGURO Doces ON/OFF",false,function(on)
     if on then
-        if not state.scriptEnabled then notify("Ative o script em SETTINGS");setRiskFarmToggle(false,false);return end
+        if not state.scriptEnabled then notify("Ative o script em CONFIGURAÇÕES");setRiskFarmToggle(false,false);return end
         setCoinFarmToggle(false,true)
         if setGroundFarmToggle then setGroundFarmToggle(false,true) end
         if v2.afkRiskSet then v2.afkRiskSet(false,true) end
@@ -2393,7 +2623,7 @@ uiSection(farmPage,"🚶 SEGURO — CAMINHADA SUSPENSA (BETA 75)")
 uiNote(farmPage,"🚶 NOVO: vai direto para o doce/moeda mais perto e continua procurando enquanto estiver ON. So desliga pelo botao OFF. Normal: 20–45, BETA: 75; velocidade alta pode causar kick.")
 local _,groundToggleSetter=uiToggle(farmPage,"🚶 Auto Farm SEGURO Andando no Ar ON/OFF",false,function(on)
     if on then
-        if not state.scriptEnabled then notify("Ative o script em SETTINGS");setGroundFarmToggle(false,false);return end
+        if not state.scriptEnabled then notify("Ative o script em CONFIGURAÇÕES");setGroundFarmToggle(false,false);return end
         setCoinFarmToggle(false,true)
         if setRiskFarmToggle then setRiskFarmToggle(false,true) end
         if v2.afkRiskSet then v2.afkRiskSet(false,true) end
@@ -2473,15 +2703,15 @@ do
         },overlay)
         make("UIGradient",{Rotation=40,Color=ColorSequence.new({
             ColorSequenceKeypoint.new(0,Color3.fromRGB(0,0,0)),
-            ColorSequenceKeypoint.new(.5,Color3.fromRGB(22,13,30)),
+            ColorSequenceKeypoint.new(.5,Color3.fromRGB(20,20,23)),
             ColorSequenceKeypoint.new(1,Color3.fromRGB(0,0,0))
         })},backdrop)
-        -- Efeitos roxos leves (sem luz piscando forte).
+        -- Efeitos monocromáticos leves (sem luz piscando forte).
         for i=1,22 do
             local star=make("TextLabel",{
-                Name="AFKStar"..i,Text=i%4==0 and "✦" or "·",BackgroundTransparency=1,
+                Name="AFKStar"..i,Text=i%4==0 and "☯" or "·",BackgroundTransparency=1,
                 Font=Enum.Font.GothamBold,TextSize=math.random(12,24),
-                TextColor3=i%2==0 and Color3.fromRGB(192,151,248) or Color3.fromRGB(125,78,183),
+                TextColor3=i%2==0 and Color3.fromRGB(238,238,242) or Color3.fromRGB(115,115,123),
                 TextTransparency=.35,Size=UDim2.fromOffset(30,30),
                 Position=UDim2.fromScale(math.random(5,95)/100,math.random(8,92)/100),ZIndex=2
             },backdrop)
@@ -2498,7 +2728,7 @@ do
         },backdrop)
         make("UISizeConstraint",{MinSize=Vector2.new(235,230),MaxSize=Vector2.new(430,264)},center)
         corner(center,18)
-        stroke(center,Color3.fromRGB(190,70,255),2)
+        stroke(center,Color3.fromRGB(235,235,240),2)
         make("UIGradient",{Rotation=90,Color=ColorSequence.new({
             ColorSequenceKeypoint.new(0,Color3.fromRGB(36,36,44)),
             ColorSequenceKeypoint.new(1,Color3.fromRGB(15,15,20))
@@ -2514,7 +2744,7 @@ do
         local exit=button(center,"DESLIGAR AFK  ✕",Color3.fromRGB(83,34,125),17)
         exit.Name="DesligarAFK"
         exit.Size=UDim2.new(1,-36,0,48);exit.Position=UDim2.new(0,18,1,-65);exit.ZIndex=10
-        stroke(exit,Color3.fromRGB(190,70,255),1.5)
+        stroke(exit,Color3.fromRGB(235,235,240),1.5)
         listen(exit.MouseButton1Click,function()
             if v2.afkRiskSet then v2.afkRiskSet(false,true) end
             if v2.afkRiskHide then v2.afkRiskHide() end
@@ -2551,11 +2781,11 @@ do
     end
 
     uiSection(farmPage," AUTO FARM SEGURO — VOO AFK (20–30)")
-    uiNote(farmPage," NOVO: voa ate os doces a 20-30 studs/s. Enquanto estiver ativo, cobre a tela com fundo PRETO e estrelas ROXAS. Use DESLIGAR AFK para voltar ao jogo. A coleta precisa ser confirmada pelo servidor.",83)
+    uiNote(farmPage," NOVO: voa ate os doces a 20-30 studs/s. Enquanto estiver ativo, cobre a tela com fundo PRETO e detalhes BRANCOS no tema YIN YANG. Use DESLIGAR AFK para voltar ao jogo. A coleta precisa ser confirmada pelo servidor.",83)
     local _,toggleAFK=uiToggle(farmPage," Auto Farm SEGURO VOANDO + AFK",false,function(on)
         if on then
             if not state.scriptEnabled then
-                notify("Ative as funcoes do script em SETTINGS")
+                notify("Ative as funcoes do script em CONFIGURAÇÕES")
                 if v2.afkRiskSet then v2.afkRiskSet(false,false) end
                 return
             end
@@ -2605,7 +2835,7 @@ uiButton(character,"Restaurar pulo",function()state.jump=50;state.lockJump=false
 uiToggle(character,"Bloquear força do pulo",false,function(v)state.lockJump=v;updateCharacter()end)
 
 
--- INFINITY X V15 | EFEITOS DO AVATAR
+-- YIN YANG ☯ V15 | EFEITOS DO AVATAR
 -- Apenas visuais locais: nada altera dano, velocidade, defesa ou inventario.
 -- Todas as partes extras sao sem colisao e sao removidas quando OFF.
 do
@@ -3088,17 +3318,17 @@ function v2.performanceOn()
     end)
 end
 
-uiSection(esp,"DESTAQUE DE JOGADORES")
-uiToggle(esp,"Highlight Murder",false,function(v)state.espMurder=v end)
-uiToggle(esp,"Highlight Innocent",false,function(v)state.espInnocent=v end)
-uiToggle(esp,"Highlight Sheriff",false,function(v)state.espSheriff=v end)
-uiSection(esp,"ESP VISUAL")
-uiToggle(esp,"Name ESP",false,function(v)state.espNames=v end)
-uiToggle(esp,"Box ESP",false,function(v)state.espBoxes=v end)
-uiToggle(esp,"Tracer ESP",false,function(v)state.espTracers=v end)
-uiToggle(esp,"GunDrop Highlight",false,function(v)state.espGun=v;gunESPUpdate()end)
-uiToggle(esp,"Avisar quando arma cair",true,function(v)state.gunAlerts=v end)
-uiNote(esp,"Cargos dependem dos dados disponibilizados pelo servidor. Highlights, caixas e linhas são apenas visuais.")
+uiSection(esp,"DESTAQUE DE JOGADORES • YIN YANG")
+uiToggle(esp,"Destacar Assassino",false,function(v)state.espMurder=v end)
+uiToggle(esp,"Destacar Inocente",false,function(v)state.espInnocent=v end)
+uiToggle(esp,"Destacar Xerife",false,function(v)state.espSheriff=v end)
+uiSection(esp,"ESP VISUAL • PRETO E BRANCO")
+uiToggle(esp,"ESP de Nomes",false,function(v)state.espNames=v end)
+uiToggle(esp,"ESP de Caixas",false,function(v)state.espBoxes=v end)
+uiToggle(esp,"ESP de Linhas",false,function(v)state.espTracers=v end)
+uiToggle(esp,"Destacar Arma no Chão",false,function(v)state.espGun=v;gunESPUpdate()end)
+uiToggle(esp,"Avisar quando a arma cair",true,function(v)state.gunAlerts=v end)
+uiNote(esp,"Cargos usam tons preto, branco e cinza. Nomes, caixas e linhas seguem o tema Yin Yang e são elementos visuais.")
 
 uiSection(aim,"🎯 AIMBOT • TREINAMENTO")
 uiNote(aim,"Nova mira: centro real do boneco (HumanoidRootPart), Murderer + Sheriff, resposta rápida e opção TURBO. O servidor decide se um disparo acerta; ativação local não garante dano.",86)
@@ -3446,7 +3676,7 @@ function stealthGun.setStealthGun(value)
     local token=stealthGun.token
     task.spawn(function()
         local ok,err=pcall(stealthGun.stealthGunLoop,token)
-        if not ok then warn("[PURPLE AUTO GUN] "..tostring(err));stealthGun.stealthStatus("Erro na rota; confira Output") end
+        if not ok then warn("[YIN YANG AUTO GUN] "..tostring(err));stealthGun.stealthStatus("Erro na rota; confira Output") end
     end)
 end
 
@@ -3682,12 +3912,25 @@ do
     toggle(settings,"🔔 Sons e notificações","soundOn",true,function(on)
         v2.soundOn=on
     end)
+    uiToggle(settings,"💾 Auto salvar configurações",v2.autoSaveEnabled,function(on)
+        v2.autoSaveEnabled=on
+        v2.config.autoSaveEnabled=on
+        if on then
+            local saved=v2.save()
+            notify(saved and "Auto salvar ativado — configurações gravadas." or
+                "Auto salvar ativado nesta sessão; este ambiente não permite gravar arquivo.")
+        else
+            _G.FireBladeV2SessionConfig=v2.config
+            notify("Auto salvar desativado.")
+        end
+    end)
     uiButton(settings,"Salvar configurações agora",function()
         local saved=v2.save()
         notify(saved and "Preferências salvas em FireBladeV2/settings.json" or
             "Preferências mantidas nesta sessão. Gravação local indisponível.")
     end)
-    uiNote(settings,"As configurações de visual/controles e velocidades SEGURO podem ser salvas. Sem readfile/writefile, não persistem após fechar o jogo.")
+    uiNote(settings,"Auto salvar inicia sempre ATIVADO. As opções registradas são gravadas após cada alteração; entre sessões, isso depende de readfile/writefile no ambiente.")
+    v2.save()
 end
 
 -- V8 • CENTRAL CRAFT: atalho de abas, diagnóstico leve e qualidade visual.
@@ -3832,34 +4075,52 @@ local lastESP=0
 local roleRefreshBusy=false
 local lastRoleRefresh=0
 local collisionState={}
+local farmSupportPlatform=nil
+local function removeFarmSupportPlatform()
+    if farmSupportPlatform then
+        pcall(function() farmSupportPlatform:Destroy() end)
+        farmSupportPlatform=nil
+    end
+end
+local function makeFarmSupportPlatform()
+    if farmSupportPlatform and farmSupportPlatform.Parent then return farmSupportPlatform end
+    local platform=Instance.new("Part")
+    platform.Name="YinYang_AutoFarm_Support"
+    platform.Size=Vector3.new(5,0.5,5)
+    platform.Transparency=1
+    platform.Anchored=true
+    platform.CanCollide=true
+    platform.CanTouch=false
+    platform.CanQuery=false
+    platform.CastShadow=false
+    platform.Parent=workspace
+    farmSupportPlatform=platform
+    return platform
+end
 listen(RunService.Stepped,function()
-    if not running then return end
+    if not running then
+        removeFarmSupportPlatform()
+        return
+    end
     local char=player.Character
-    -- NoClip manual, SEGURO e Auto Farm Andando.
-    -- No farm andando, preserva as partes inferiores que ajudam o Humanoid
-    -- a reconhecer o chao; o NoClip atua apenas no tronco, cabeca e bracos.
-    local coinWalkNoclip = coinFarm and coinFarm.enabled and coinFarm.mode=="walkfast"
-    local enableNoclip = state.scriptEnabled and (state.noclip or riskCandy.enabled or coinWalkNoclip)
+    -- No modo de caminhada das moedas, manter a colisao normal e essencial:
+    -- NoClip fazia o personagem perder o apoio e parecer que estava voando.
+    -- NoClip continua disponivel nos outros modos, mas nao durante walkfast.
+    local coinWalkNoclip = false
+    local walkingCoinFarm = coinFarm and coinFarm.enabled and coinFarm.mode=="walkfast"
+    local enableNoclip = state.scriptEnabled and (state.noclip or riskCandy.enabled) and not walkingCoinFarm
     if enableNoclip and char then
+        local root=char:FindFirstChild("HumanoidRootPart")
         for _,part in ipairs(char:GetDescendants())do
             if part:IsA("BasePart") then
-                local name=part.Name:lower()
-                local isGroundSupport = name=="humanoidrootpart"
-                    or name:find("foot",1,true)~=nil
-                    or name:find("lowerleg",1,true)~=nil
-                local shouldNoClip = not (coinWalkNoclip and isGroundSupport)
-                if shouldNoClip then
-                    if collisionState[part]==nil then collisionState[part]=part.CanCollide end
-                    part.CanCollide=false
-                elseif collisionState[part]~=nil then
-                    -- Se o modo mudou, devolve imediatamente a colisao original
-                    -- das partes inferiores, sem mexer no piso do mapa.
-                    part.CanCollide=collisionState[part]
-                    collisionState[part]=nil
-                end
+                if collisionState[part]==nil then collisionState[part]=part.CanCollide end
+                part.CanCollide=false
             end
         end
+        -- Sem plataforma invisivel: o Humanoid usa o chao real e a gravidade normal.
+        removeFarmSupportPlatform()
     else
+        removeFarmSupportPlatform()
         for part,was in pairs(collisionState)do
             if part.Parent then part.CanCollide=was end
             collisionState[part]=nil
@@ -4221,59 +4482,79 @@ local function cleanup()
     for part,was in pairs(collisionState)do if part.Parent then part.CanCollide=was end end
     if gui.Parent then gui:Destroy()end
 end
-_G.FireBladeMM2Cleanup=cleanup
+_G.YinYangMM2Cleanup=cleanup
 
--- BOTAO FLUTUANTE MM2: texto unico para evitar sobreposicao/corte em telas pequenas.
-local bubble=make("TextButton",{
-    Name="OpenButton",
-    Text="MM2\nMENU",
-    Font=Enum.Font.GothamBlack,
-    TextSize=22,
-    TextScaled=false,
-    TextWrapped=true,
-    TextXAlignment=Enum.TextXAlignment.Center,
-    TextYAlignment=Enum.TextYAlignment.Center,
-    TextColor3=Color3.fromRGB(255,255,255),
-    TextStrokeColor3=Color3.fromRGB(105,25,170),
-    TextStrokeTransparency=.12,
-    LineHeight=1,
-    BackgroundColor3=Color3.fromRGB(19,7,36),
+-- SELETOR INICIAL: sem intro e sem abrir o menu automaticamente.
+-- A pessoa escolhe MENU ou KAITUN.
+local chooser = make("Frame",{
+    Name="YinYangModeChooser",
+    AnchorPoint=Vector2.new(.5,.5),
+    Position=UDim2.fromScale(.5,.5),
+    Size=UDim2.fromOffset(330,190),
+    BackgroundColor3=Color3.fromRGB(8,8,11),
     BorderSizePixel=0,
-    AutoButtonColor=true,
-    Position=UDim2.new(1,-174,.5,-46),
-    Size=UDim2.fromOffset(154,92),
     Visible=true,
-    ZIndex=70,
-    ClipsDescendants=false
+    ZIndex=70
 },gui)
-corner(bubble,16)
-stroke(bubble,Color3.fromRGB(220,125,255),2)
+corner(chooser,18)
+stroke(chooser,Color3.fromRGB(235,235,242),1.7)
 make("UIGradient",{
     Rotation=45,
     Color=ColorSequence.new({
-        ColorSequenceKeypoint.new(0,Color3.fromRGB(67,19,120)),
-        ColorSequenceKeypoint.new(.52,Color3.fromRGB(25,8,45)),
-        ColorSequenceKeypoint.new(1,Color3.fromRGB(9,4,19))
+        ColorSequenceKeypoint.new(0,Color3.fromRGB(30,30,35)),
+        ColorSequenceKeypoint.new(.55,Color3.fromRGB(12,12,15)),
+        ColorSequenceKeypoint.new(1,Color3.fromRGB(4,4,6))
     })
-},bubble)
+},chooser)
 
-local bubbleAccent=make("Frame",{
-    Name="Accent",
-    AnchorPoint=Vector2.new(.5,0),
-    Position=UDim2.new(.5,0,0,8),
-    Size=UDim2.new(.42,0,0,4),
-    BackgroundColor3=Color3.fromRGB(235,175,255),
-    BorderSizePixel=0,
-    ZIndex=71
-},bubble)
-corner(bubbleAccent,3)
+local chooserTitle=label(chooser,"YIN YANG ☯",21,palette.white,true,Enum.TextXAlignment.Center)
+chooserTitle.Position=UDim2.fromOffset(12,14)
+chooserTitle.Size=UDim2.new(1,-24,0,34)
+chooserTitle.ZIndex=72
+
+local chooserSubtitle=label(chooser,"ESCOLHA COMO DESEJA INICIAR",10,palette.muted,true,Enum.TextXAlignment.Center)
+chooserSubtitle.Position=UDim2.fromOffset(12,49)
+chooserSubtitle.Size=UDim2.new(1,-24,0,20)
+chooserSubtitle.ZIndex=72
+
+local menuChoice=button(chooser,"☯  MENU",Color3.fromRGB(225,225,232),15)
+menuChoice.TextColor3=Color3.fromRGB(8,8,10)
+menuChoice.Position=UDim2.fromOffset(18,83)
+menuChoice.Size=UDim2.new(1,-36,0,40)
+menuChoice.ZIndex=73
+
+local kaitunChoice=button(chooser,"⚡  KAITUN",Color3.fromRGB(32,32,38),15)
+kaitunChoice.Position=UDim2.fromOffset(18,132)
+kaitunChoice.Size=UDim2.new(1,-36,0,40)
+kaitunChoice.ZIndex=73
 
 local function show(showWindow)
     window.Visible=showWindow
-    bubble.Visible=true
+    if showWindow then
+        chooser.Visible=false
+    end
 end
-listen(close.MouseButton1Click,function() show(false) end)
-listen(bubble.MouseButton1Click,function() show(not window.Visible) end)
+
+listen(menuChoice.MouseButton1Click,function()
+    if not running then return end
+    chooser.Visible=false
+    show(true)
+end)
+
+listen(kaitunChoice.MouseButton1Click,function()
+    if not running then return end
+    chooser.Visible=false
+    window.Visible=false
+    state.scriptEnabled=true
+    state.antiAFK=true
+    setCoinFarmToggle(true,true)
+    notify("KAITUN iniciado! Auto Farm e Anti-AFK ativados.")
+end)
+
+listen(close.MouseButton1Click,function()
+    show(false)
+end)
+
 listen(UIS.InputBegan,function(input,processed)
     if processed or UIS:GetFocusedTextBox() then return end
     if input.KeyCode==Enum.KeyCode.M and UIS:IsKeyDown(Enum.KeyCode.LeftControl) then
@@ -4495,16 +4776,14 @@ do
     end)
 
     local accents={
-        ["Vermelho"]=Color3.fromRGB(190,70,255),
-        ["Branco"]=Color3.fromRGB(235,235,242),
-        ["Roxo"]=Color3.fromRGB(168,113,255),
-        ["Azul"]=Color3.fromRGB(94,169,255),
-        ["Dourado"]=Color3.fromRGB(237,178,85),
+        ["Preto"]=Color3.fromRGB(18,18,20),
+        ["Branco"]=Color3.fromRGB(238,238,242),
+        ["Cinza"]=Color3.fromRGB(145,145,152),
     }
-    local savedAccent=v2.get("blackAccent","Vermelho")
-    if not accents[savedAccent] then savedAccent="Vermelho" end
+    local savedAccent=v2.get("blackAccent","Branco")
+    if not accents[savedAccent] then savedAccent="Branco" end
     local function setAccent(name)
-        local color=accents[name] or accents.Vermelho
+        local color=accents[name] or accents.Branco
         grassTop.BackgroundColor3=color
         mainStroke.Color=palette.white
         animatedBorder.Color=ColorSequence.new(color,palette.white)
@@ -4517,7 +4796,7 @@ do
     end
     uiSection(design,"DARK BLACK / PERSONALIZAÇÃO")
     uiNote(design,"Base preta preservada. Escolha a cor de destaque e personalize as bordas.")
-    uiDrop(design,"Cor do destaque",{"Vermelho","Branco","Roxo","Azul","Dourado"},savedAccent,setAccent)
+    uiDrop(design,"Cor do destaque",{"Preto","Branco","Cinza"},savedAccent,setAccent)
     setAccent(savedAccent)
     uiSlider(design,"Espessura da borda",1,5,2,1,function(n)mainStroke.Thickness=n end)
     uiSlider(design,"Transparência do painel (%)",0,65,0,5,function(n)window.BackgroundTransparency=n/100 end)
@@ -4719,7 +4998,7 @@ end
 
 -- V21: ferramentas locais de interface, fotografia e painel de sessao.
 do
-    local extras=addPage("blackextras","✦","BLACK PLUS")
+    local extras=addPage("blackextras","☯","BLACK PLUS")
     local studio=addPage("blackstudio","◈","PHOTO STUDIO")
     local began=os.clock()
     local filterName="Natural"
@@ -4827,87 +5106,327 @@ do
     end
 end
 
--- ENTRADA CINEMATOGRAFICA INFINITY X | tudo no mesmo LocalScript.
-task.spawn(function()
-    local splash=make("Frame",{Name="InfinityXLoading",Size=UDim2.fromScale(1,1),
-        BackgroundColor3=Color3.fromRGB(5,5,5),BorderSizePixel=0,ZIndex=70},gui)
-    local vignette=make("Frame",{Size=UDim2.fromScale(1,1),BackgroundColor3=Color3.fromRGB(0,0,0),
-        BackgroundTransparency=.35,BorderSizePixel=0,ZIndex=71},splash)
-    local intro=make("Frame",{AnchorPoint=Vector2.new(.5,.5),Position=UDim2.fromScale(.5,.5),
-        Size=UDim2.fromOffset(440,310),BackgroundColor3=Color3.fromRGB(10,10,10),
-        BorderSizePixel=0,ZIndex=75},splash)
-    corner(intro,20);stroke(intro,Color3.fromRGB(190,70,255),1.5)
-    make("UISizeConstraint",{MaxSize=Vector2.new(460,320),MinSize=Vector2.new(285,290)},intro)
-    local logoBox=make("Frame",{AnchorPoint=Vector2.new(.5,0),Position=UDim2.new(.5,0,0,25),
-        Size=UDim2.fromOffset(54,54),BackgroundColor3=Color3.fromRGB(67,28,112),
-        BorderSizePixel=0,ZIndex=77},intro)
-    corner(logoBox,14)
-    local logo=label(logoBox,"X",32,palette.white,true,Enum.TextXAlignment.Center)
-    logo.Size=UDim2.fromScale(1,1);logo.ZIndex=78
-    local title=label(intro,"",25,palette.white,true,Enum.TextXAlignment.Center)
-    title.Position=UDim2.new(0,10,0,88);title.Size=UDim2.new(1,-20,0,38);title.ZIndex=78
-    local status=label(intro,"INICIALIZANDO SISTEMA",11,palette.muted,true,Enum.TextXAlignment.Center)
-    status.Position=UDim2.new(0,10,0,145);status.Size=UDim2.new(1,-20,0,20);status.ZIndex=78
-    local track=make("Frame",{Position=UDim2.new(.12,0,0,175),Size=UDim2.new(.76,0,0,7),
-        BackgroundColor3=Color3.fromRGB(35,19,55),BorderSizePixel=0,ZIndex=78},intro)
-    corner(track,4)
-    local fill=make("Frame",{Size=UDim2.fromScale(0,1),BackgroundColor3=Color3.fromRGB(190,70,255),
-        BorderSizePixel=0,ZIndex=79},track)
-    corner(fill,4)
-    local percent=label(intro,"0%",12,palette.white,true,Enum.TextXAlignment.Center)
-    percent.Position=UDim2.new(0,10,0,188);percent.Size=UDim2.new(1,-20,0,22);percent.ZIndex=78
-    local skip=button(intro,"PULAR",palette.raised,11)
-    skip.AnchorPoint=Vector2.new(.5,0);skip.Position=UDim2.new(.5,0,0,222)
-    skip.Size=UDim2.fromOffset(95,24);skip.ZIndex=80
-    local finished=false
-    local function finish()
-        if finished then return end
-        finished=true
-        if running then show(true) end
-        if splash.Parent then
-            local zoom=TweenService:Create(intro,TweenInfo.new(.28,Enum.EasingStyle.Back,Enum.EasingDirection.In),
-                {Size=UDim2.fromOffset(520,275),BackgroundTransparency=1})
-            zoom:Play()
-            for i=1,18 do
-                local dot=make("Frame",{AnchorPoint=Vector2.new(.5,.5),
-                    Position=UDim2.fromScale(.5,.5),Size=UDim2.fromOffset(math.random(3,6),math.random(3,6)),
-                    BackgroundColor3=Color3.fromRGB(190,math.random(90,145),255),
-                    BorderSizePixel=0,ZIndex=90},splash)
-                corner(dot,10)
-                local dx=math.random(-260,260);local dy=math.random(-190,190)
-                TweenService:Create(dot,TweenInfo.new(.48,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),
-                    {Position=UDim2.new(.5,dx,.5,dy),BackgroundTransparency=1,Size=UDim2.fromOffset(1,1)}):Play()
-                task.delay(.52,function()if dot.Parent then dot:Destroy()end end)
+-- A entrada cinematográfica foi removida: o seletor MENU/KAITUN já controla o início.
+
+-- ============================================================
+-- ============================================================
+-- EVENTOS | APENAS SÓSIAS + CHUVA YIN YANG
+-- ============================================================
+do
+
+    local ghostFolder=nil
+    local ghostModels={}
+    local ghostRunning=false
+    local ghostToken=0
+    local ghostTasks={}
+
+    local function clearGhosts()
+        ghostRunning=false
+        ghostEventActive=false
+        ghostToken+=1
+        for _,model in ipairs(ghostModels) do
+            if model and model.Parent then model:Destroy() end
+        end
+        table.clear(ghostModels)
+        table.clear(ghostTasks)
+        if ghostFolder and ghostFolder.Parent then ghostFolder:Destroy() end
+        ghostFolder=nil
+    end
+
+    local function stripClone(model)
+        for _,obj in ipairs(model:GetDescendants()) do
+            if obj:IsA("Script") or obj:IsA("LocalScript") or obj:IsA("Tool") then
+                obj:Destroy()
+            elseif obj:IsA("BasePart") then
+                obj.CanCollide=false
+                obj.CanTouch=false
+                obj.CanQuery=false
+                obj.Anchored=false
+                if obj.Name=="HumanoidRootPart" then obj.Transparency=1 end
             end
-            TweenService:Create(splash,TweenInfo.new(.35),{BackgroundTransparency=1}):Play()
-            task.wait(.36)
-            if splash.Parent then splash:Destroy() end
         end
-    end
-    listen(skip.MouseButton1Click,finish)
-    local full="INFINITY X"
-    for i=1,#full do
-        if finished or not splash.Parent then break end
-        title.Text=string.sub(full,1,i)
-        task.wait(.075)
-    end
-    if not finished then
-        local pulse=TweenService:Create(logoBox,TweenInfo.new(.65,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),
-            {BackgroundColor3=Color3.fromRGB(190,70,255),Rotation=8})
-        pulse:Play()
-        local start=os.clock()
-        while running and splash.Parent and not finished do
-            local t=math.clamp((os.clock()-start)/15,0,1)
-            percent.Text=tostring(math.floor(t*100)).."%"
-            status.Text=t<1 and "CARREGANDO SISTEMA..." or "SISTEMA PRONTO"
-            fill.Size=UDim2.fromScale(t,1)
-            if t>=1 then break end
-            task.wait(.035)
+        local hum=model:FindFirstChildOfClass("Humanoid")
+        if hum then
+            hum.DisplayDistanceType=Enum.HumanoidDisplayDistanceType.None
+            hum.HealthDisplayType=Enum.HumanoidHealthDisplayType.AlwaysOff
+            hum.NameDisplayDistance=0
+            hum.AutoRotate=true
+            hum.WalkSpeed=11
+            hum.JumpPower=0
+            hum.JumpHeight=0
+            hum.Sit=false
+            hum.PlatformStand=false
         end
-        if not finished then
-            task.wait(.22)
-            finish()
-        end
+        return model:FindFirstChild("HumanoidRootPart")~=nil and hum~=nil
     end
-end)
-print("[INFINITY X] Menu carregado.")
+
+    local function spawnGhost(source,index)
+        local character=source.Character
+        if not character then return nil end
+        local oldArchivable=character.Archivable
+        character.Archivable=true
+        local ok,clone=pcall(function() return character:Clone() end)
+        character.Archivable=oldArchivable
+        if not ok or not clone then return nil end
+        clone.Name="SosiaVisual_"..source.UserId.."_"..index
+        if not stripClone(clone) then clone:Destroy();return nil end
+        clone.Parent=ghostFolder
+        ghostModels[#ghostModels+1]=clone
+        return clone
+    end
+
+    local function groundPoint(position,ignore)
+        local params=RaycastParams.new()
+        params.FilterType=Enum.RaycastFilterType.Exclude
+        params.FilterDescendantsInstances={ghostFolder,ignore}
+        local hit=workspace:Raycast(position+Vector3.new(0,55,0),Vector3.new(0,-180,0),params)
+        return hit and (hit.Position+Vector3.new(0,3,0)) or nil
+    end
+
+    local function startWalkAnimation(model)
+        local hum=model:FindFirstChildOfClass("Humanoid")
+        if not hum then return nil end
+        local animator=hum:FindFirstChildOfClass("Animator") or Instance.new("Animator",hum)
+        local animation=Instance.new("Animation")
+        -- Animação padrão de caminhada para rigs R15 e R6.
+        animation.AnimationId=(hum.RigType==Enum.HumanoidRigType.R15)
+            and "rbxassetid://507777826" or "rbxassetid://180426354"
+        local ok,track=pcall(function() return animator:LoadAnimation(animation) end)
+        animation:Destroy()
+        if ok and track then
+            track.Looped=true
+            track.Priority=Enum.AnimationPriority.Movement
+            pcall(function() track:Play(.2,1,1) end)
+            return track
+        end
+        return nil
+    end
+
+    local function runWanderer(model,token,phase)
+        task.spawn(function()
+            local hum=model:FindFirstChildOfClass("Humanoid")
+            local root=model:FindFirstChild("HumanoidRootPart")
+            if not hum or not root then return end
+            local walkTrack=startWalkAnimation(model)
+            local rng=Random.new(math.floor(os.clock()*100000)%1000000+phase*7919)
+            hum.WalkSpeed=9+rng:NextNumber(0,3)
+            while ghostRunning and token==ghostToken and model.Parent and hum.Health>0 do
+                -- O destino nasce da posição atual do próprio sósia, nunca do jogador.
+                -- Assim ele passeia pelo mapa por conta própria, sem ficar grudado em ninguém.
+                local current=root.Position
+                local angle=rng:NextNumber(0,math.pi*2)
+                local radius=rng:NextNumber(12,34)
+                local raw=current+Vector3.new(math.cos(angle)*radius,0,math.sin(angle)*radius)
+                local destination=groundPoint(raw,model)
+                if destination then
+                    local reached=false
+                    local connection=hum.MoveToFinished:Connect(function(ok) reached=ok end)
+                    hum:MoveTo(destination)
+                    local deadline=os.clock()+rng:NextNumber(4,7)
+                    while ghostRunning and token==ghostToken and model.Parent and os.clock()<deadline do
+                        if (root.Position-destination).Magnitude<3.5 then reached=true end
+                        if reached then break end
+                        task.wait(.15)
+                    end
+                    connection:Disconnect()
+                else
+                    task.wait(.4)
+                end
+                task.wait(rng:NextNumber(.1,.35))
+            end
+            if walkTrack then pcall(function() walkTrack:Stop(.15);walkTrack:Destroy() end) end
+            pcall(function() hum:Move(Vector3.zero,false) end)
+        end)
+    end
+
+    local function setGhostEvent(on)
+        if not on then
+            clearGhosts()
+            notify("Evento Sósias desligado")
+            return
+        end
+
+        clearGhosts()
+        ghostFolder=Instance.new("Folder")
+        ghostFolder.Name="YinYangLocalGhosts"
+        ghostFolder.Parent=workspace
+        ghostRunning=true
+        ghostEventActive=true
+        ghostToken+=1
+        local token=ghostToken
+        local sources={}
+        for _,other in ipairs(Players:GetPlayers()) do
+            local character=other.Character
+            local root=character and character:FindFirstChild("HumanoidRootPart")
+            if root then sources[#sources+1]={player=other,anchor=root.Position} end
+        end
+
+        local cloneIndex=0
+        for _,sourceInfo in ipairs(sources) do
+            for copyIndex=1,25 do
+                cloneIndex+=1
+                local clone=spawnGhost(sourceInfo.player,cloneIndex)
+                if clone then
+                    local root=clone:FindFirstChild("HumanoidRootPart")
+                    local angle=(copyIndex/25)*math.pi*2
+                    local radius=7+math.floor((copyIndex-1)/8)*4
+                    local start=sourceInfo.anchor+Vector3.new(math.cos(angle)*radius,0,math.sin(angle)*radius)
+                    local floorPosition=groundPoint(start,clone)
+                    if floorPosition and root then
+                        clone:PivotTo(CFrame.new(floorPosition))
+                    else
+                        clone:PivotTo(CFrame.new(sourceInfo.anchor+Vector3.new(0,4,0)))
+                    end
+                    runWanderer(clone,token,cloneIndex)
+                end
+            end
+        end
+
+        if #ghostModels==0 then
+            clearGhosts()
+            notify("Não foi possível criar os sósias")
+            return
+        end
+        notify("SÓSIAS ATIVADOS: agora caminham pelo mapa com animação, sem grudar nos jogadores")
+    end
+
+    local rainLayer=nil
+    local rainActive=false
+    local rainToken=0
+
+    local function stopYinRain()
+        rainActive=false
+        rainToken+=1
+        if rainLayer and rainLayer.Parent then rainLayer:Destroy() end
+        rainLayer=nil
+    end
+
+    local function setYinRain(on)
+        if not on then
+            stopYinRain()
+            notify("Chuva Yin Yang desligada")
+            return
+        end
+        stopYinRain()
+        rainActive=true
+        rainToken+=1
+        local token=rainToken
+
+        rainLayer=make("Frame",{
+            Name="YinYangRainLayer",
+            Size=UDim2.fromScale(1,1),
+            BackgroundTransparency=1,
+            BorderSizePixel=0,
+            Active=false,
+            ZIndex=68
+        },gui)
+
+        -- Fluxos contínuos e distribuídos pela tela para manter a chuva muito densa.
+        for index=1,180 do
+            task.spawn(function()
+                while rainActive and token==rainToken and rainLayer and rainLayer.Parent do
+                    local symbol=make("TextLabel",{
+                        Name="FallingYinYang",
+                        Text="☯",
+                        Font=Enum.Font.GothamBlack,
+                        TextSize=math.random(30,58),
+                        TextColor3=(index%3==0)
+                            and Color3.fromRGB(175,175,185)
+                            or Color3.fromRGB(245,245,250),
+                        TextTransparency=.02+math.random()*.12,
+                        TextStrokeColor3=Color3.fromRGB(0,0,0),
+                        TextStrokeTransparency=.45,
+                        BackgroundTransparency=1,
+                        BorderSizePixel=0,
+                        AnchorPoint=Vector2.new(.5,.5),
+                        Position=UDim2.fromScale(math.random(),math.random(-20,95)/100),
+                        Size=UDim2.fromOffset(68,68),
+                        Rotation=math.random(-35,35),
+                        ZIndex=68
+                    },rainLayer)
+                    local duration=math.random(32,48)/10
+                    local endX=math.clamp(symbol.Position.X.Scale+(math.random(-12,12)/100),.02,.98)
+                    local tween=TweenService:Create(symbol,
+                        TweenInfo.new(duration,Enum.EasingStyle.Linear),
+                        {
+                            Position=UDim2.fromScale(endX,1.12),
+                            Rotation=symbol.Rotation+math.random(-100,100),
+                            TextTransparency=.28
+                        })
+                    tween:Play()
+                    task.wait(duration)
+                    if symbol and symbol.Parent then symbol:Destroy() end
+                    task.wait(math.random(1,4)/100)
+                end
+            end)
+        end
+        notify("CHUVA YIN YANG SUPER DENSA ATIVADA ☯")
+    end
+
+    -- Tecla H: desativa os eventos automáticos e grava a preferência.
+    local eventsBlocked=v2.get("eventsBlockedByCode",false)==true
+    listen(UIS.InputBegan,function(input,processed)
+        if processed or UIS:GetFocusedTextBox() then return end
+        if input.KeyCode==Enum.KeyCode.H and not eventsBlocked then
+            eventsBlocked=true
+            v2.set("eventsBlockedByCode",true)
+            clearGhosts()
+            stopYinRain()
+            notify("Eventos desativados. Eles não aparecerão mais.")
+        end
+    end)
+    if eventsBlocked then
+        notify("Eventos automáticos estão desativados.")
+    end
+
+    local schedulerRunning=true
+    local function anyAutoFarmActive()
+        return (coinFarm and coinFarm.enabled==true) or (riskCandy and riskCandy.enabled==true)
+    end
+    local function waitUntilFarmClear(seconds)
+        local elapsed=0
+        while elapsed<seconds and schedulerRunning and running and gui.Parent and not eventsBlocked do
+            if anyAutoFarmActive() then return false end
+            task.wait(1)
+            elapsed+=1
+        end
+        return not eventsBlocked and schedulerRunning and running and gui.Parent and not anyAutoFarmActive()
+    end
+
+    -- Agenda automática: intervalo de 5 minutos; cada evento dura até 1 minuto.
+    -- Se algum Auto Farm estiver ligado, o ciclo é pulado. Se ligar durante o evento, ele termina na hora.
+    task.spawn(function()
+        local eventIndex=0
+        while schedulerRunning and running and gui.Parent and not eventsBlocked do
+            if not waitUntilFarmClear(300) then
+                if eventsBlocked then break end
+                -- O ciclo foi pulado; a próxima tentativa ocorre após outro intervalo de 5 minutos.
+                continue
+            end
+
+            eventIndex=eventIndex%2+1
+            local eventName
+            if eventIndex==1 then
+                eventName="SÓSIAS"
+                setGhostEvent(true)
+            else
+                eventName="CHUVA YIN YANG"
+                setYinRain(true)
+            end
+            notify("EVENTO SURPRESA: "..eventName.." — duração máxima de 1 minuto")
+            local completed=waitUntilFarmClear(60)
+            if eventIndex==1 then clearGhosts() else stopYinRain() end
+            if schedulerRunning and running and not eventsBlocked then
+                notify(completed and "Evento encerrado" or "Evento interrompido: Auto Farm ativado")
+            end
+        end
+    end)
+
+    listen(gui.Destroying,function()
+        schedulerRunning=false
+        clearGhosts()
+        stopYinRain()
+    end)
+end
+
+print("[YIN YANG ☯] Seletor MENU/KAITUN carregado.")
